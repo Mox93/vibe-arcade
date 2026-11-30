@@ -1,0 +1,217 @@
+/* Color Code Duel styles. Everything is scoped under .duel so it can't leak into other games. */
+.duel {
+  --p0: #ec4899;
+  --p1: #06b6d4;
+  --ink: #1e1b4b;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  text-align: center;
+}
+.duel h1 {
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+.duel .card {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  padding: 14px;
+  margin: 12px 0;
+  backdrop-filter: blur(6px);
+}
+.duel .dbtn,
+.duel .btn,
+.duel .dselect {
+  font: inherit;
+  border-radius: 14px;
+  border: 0;
+  padding: 12px 16px;
+  margin: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+.duel .dbtn,
+.duel .btn {
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s;
+  box-shadow: none;
+}
+.duel .dbtn:hover:not(:disabled) {
+  transform: translateY(-3px) rotate(-1deg);
+}
+.duel .dbtn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+.duel .dbtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.duel .peg {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 4px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #fff8, transparent 45%), var(--c);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+  font-size: 24px;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 1px 2px #0006;
+  cursor: pointer;
+  user-select: none;
+}
+.duel .peg small {
+  font-size: 11px;
+}
+.duel .peg.empty {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 3px 6px #0004;
+}
+.duel .peg.sel {
+  outline: 4px solid #fff;
+}
+.duel .peg.sm {
+  width: 34px;
+  height: 34px;
+  font-size: 15px;
+  margin: 2px;
+  cursor: default;
+}
+.duel .peg.sm small {
+  display: none;
+}
+.duel .can .peg.sm,
+.duel .palp .peg {
+  cursor: grab;
+}
+.duel .row.can {
+  cursor: grab;
+  border-radius: 12px;
+}
+.duel .row.can:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.duel .over {
+  outline: 4px dashed #fff;
+}
+.duel .peg.pop {
+  animation: duel-pop 0.45s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.duel .pal .peg:hover {
+  animation: duel-wob 0.4s;
+}
+.duel .fb {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin: 1px;
+}
+.duel .ex {
+  background: #111;
+}
+.duel .mi {
+  background: #fff;
+  border: 2px solid #111;
+}
+.duel .cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.duel .col {
+  border-radius: 18px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.18);
+}
+.duel .row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: duel-slide 0.4s ease-out;
+}
+.duel .banner {
+  font-size: 1.3rem;
+  font-weight: 800;
+  padding: 12px;
+  border-radius: 16px;
+  animation: duel-pulse 1.4s infinite;
+}
+.duel .banner.eq {
+  background: #ef4444;
+  animation: duel-flash 0.6s 3;
+}
+.duel .shake {
+  animation: duel-shake 0.35s;
+}
+.duel .bob {
+  animation: duel-bob 1.6s ease-in-out infinite;
+}
+.duel .flip {
+  display: inline-block;
+  animation: duel-flip 0.6s both;
+}
+.duel .coin {
+  display: inline-block;
+  font-size: 3rem;
+  animation: duel-spin 1s ease-out;
+}
+@keyframes duel-pop {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes duel-wob {
+  25% {
+    transform: rotate(-12deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(12deg) scale(1.1);
+  }
+}
+@keyframes duel-slide {
+  from {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+}
+@keyframes duel-pulse {
+  50% {
+    transform: scale(1.03);
+  }
+}
+@keyframes duel-flash {
+  50% {
+    filter: brightness(1.8);
+  }
+}
+@keyframes duel-shake {
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+@keyframes duel-bob {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes duel-flip {
+  from {
+    transform: rotateY(90deg);
+  }
+}
+@keyframes duel-spin {
+  from {
+    transform: rotateY(1440deg);
+  }
+}

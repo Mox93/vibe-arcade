@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "./games/duel/duel.css";
+
+@theme {
+  --color-candy-pink: #ff4fa3;
+  --color-candy-teal: #14c9b8;
+  --color-candy-yellow: #ffd23f;
+  --color-candy-ink: #2b1b4d;
+  --color-candy-bg: #fff4fb;
+  --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+/* ---- Per-game themes. Shared components read these variables instead of hard-coding colors. ---- */
+.theme-arcade {
+  --accent: #ff4fa3;
+  --accent-2: #14c9b8;
+  --title: #fff;
+  color: #fff;
+  background: linear-gradient(160deg, #1e1b4b, #4c1d95 60%, #831843);
+  background-attachment: fixed;
+}
+.theme-bingo {
+  --accent: #ff4fa3;
+  --accent-2: #14c9b8;
+  --title: #ff4fa3;
+  color: var(--color-candy-ink);
+  background: var(--color-candy-bg);
+}
+.theme-duel {
+  --accent: #ec4899;
+  --accent-2: #06b6d4;
+  --title: #fff;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #db2777 55%, #f97316);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .btn {
+    @apply rounded-2xl px-5 py-3 font-extrabold text-white shadow-[0_5px_0_rgba(43,27,77,.35)] active:translate-y-1 active:shadow-none transition-transform disabled:opacity-50;
+    background: var(--accent);
+  }
+}
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 70%
+  );
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
