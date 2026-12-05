@@ -1,5 +1,5 @@
 import confetti from "canvas-confetti";
-import { useEffect, useState, type DragEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
 import { BackLink } from "~/components/BackLink";
 import { Connecting } from "~/components/Connecting";
 import { ErrorNote } from "~/components/ErrorNote";
@@ -7,6 +7,7 @@ import { InviteLobby } from "~/components/InviteLobby";
 import { useRoomSession } from "~/lib/useRoomSession";
 import { duelClient, type DuelView } from "./client";
 import { Peg } from "./Peg";
+import { playDuelSound, preloadDuelSounds } from "./sounds";
 
 type Draft = (number | null)[];
 type PlayerView = DuelView["players"][number];
@@ -31,10 +32,12 @@ export function DuelRoom({ code }: { code: string }) {
   const [nums, setNums] = useState(false);
   const [order, setOrder] = useState<Record<number, number[]>>({});
   const [rematchSlots, setRematchSlots] = useState(0);
+  const prevStatus = useRef<DuelView["status"] | undefined>(undefined);
   useEffect(() => {
     try {
       setNums(localStorage.getItem(NUMS_KEY) === "1");
     } catch {}
+    preloadDuelSounds();
   }, []);
 
   const status = st?.status;
@@ -47,8 +50,15 @@ export function DuelRoom({ code }: { code: string }) {
 
   const result = st?.result,
     you = st?.you;
+  // SFX + confetti only on status transitions (not every room:state refresh).
   useEffect(() => {
-    if (status !== "finished" || !result || reducedMotion()) return;
+    const was = prevStatus.current;
+    prevStatus.current = status;
+    if (status === "playing" && was !== "playing") playDuelSound("start");
+    if (status !== "finished" || was === "finished" || !result) return;
+    if (result.type === "draw" || result.winner === you) playDuelSound("win");
+    else playDuelSound("lose");
+    if (reducedMotion()) return;
     if (result.type === "draw") {
       confetti({
         particleCount: 100,
@@ -113,6 +123,7 @@ export function DuelRoom({ code }: { code: string }) {
     full ? send({ type: "secret:submit", secret: draft }) : shake();
   const submitGuess = () => {
     if (!full) return shake();
+    playDuelSound("submit");
     send({ type: "guess:submit", guess: draft });
     clear();
   };
