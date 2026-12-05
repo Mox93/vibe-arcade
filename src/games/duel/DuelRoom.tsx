@@ -33,7 +33,7 @@ export function DuelRoom({ code }: { code: string }) {
   useEffect(() => {
     try {
       setNums(localStorage.getItem(NUMS_KEY) === "1");
-    } catch {}
+    } catch { }
   }, []);
 
   // Each new phase starts with a clean draft and history order.
@@ -76,7 +76,7 @@ export function DuelRoom({ code }: { code: string }) {
     setNums((v) => {
       try {
         localStorage.setItem(NUMS_KEY, v ? "0" : "1");
-      } catch {}
+      } catch { }
       return !v;
     });
 
@@ -277,10 +277,7 @@ export function DuelRoom({ code }: { code: string }) {
     </div>
   );
   const histories = (
-    <div className="cols">
-      {history(pl[0], 0)}
-      {history(pl[1], 1)}
-    </div>
+    <div className="cols">{pl.map((p, i) => history(p, i))}</div>
   );
   const legend = (
     <p style={{ fontSize: ".9rem" }}>
@@ -315,10 +312,10 @@ export function DuelRoom({ code }: { code: string }) {
 
       {st.status === "lobby" && <InviteLobby game="duel" code={st.code} />}
 
-      {st.status === "setup" &&
+      {st.status === "setup" && pl[me] &&
         (pl[me].ready ? (
           <div className="card">
-            <p>Code locked in! Waiting for {pl[1 - me].nickname}…</p>
+            <p>Code locked in! Waiting for {pl[1 - me]?.nickname ?? "opponent"}…</p>
             <div className="bob">
               {(pl[me].secret ?? []).map((c, i) => (
                 <Peg key={i} n={c} nums={nums} />

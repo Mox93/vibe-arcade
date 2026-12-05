@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
+import { HeadContent, Link, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import css from "~/styles.css?url";
 
 export const Route = createRootRoute({
@@ -11,4 +11,15 @@ export const Route = createRootRoute({
     <html lang="en"><head><HeadContent /></head>
       <body><Outlet /><Scripts /></body></html>
   ),
+  notFoundComponent: NotFound,
 });
+
+function NotFound() {
+  return (
+    <div className="theme-arcade flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center">
+      <h1 className="text-6xl font-extrabold">404</h1>
+      <p className="text-lg font-bold opacity-80">That page isn't in the arcade.</p>
+      <Link to="/" className="btn">Back to games</Link>
+    </div>
+  );
+}
