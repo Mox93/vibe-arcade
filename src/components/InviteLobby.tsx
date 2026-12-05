@@ -22,7 +22,7 @@ export function InviteLobby({
       <motion.div
         animate={{ y: [0, -12, 0] }}
         transition={{ repeat: Infinity, duration: 1.2 }}
-        className="text-8xl font-extrabold tracking-widest"
+        className="text-5xl font-extrabold tracking-widest sm:text-7xl md:text-8xl"
         style={{ color: "var(--title)" }}
       >
         {code}

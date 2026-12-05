@@ -1,5 +1,6 @@
 import confetti from "canvas-confetti";
-import { useEffect, useState, type DragEvent } from "react";
+import { useEffect, useState, type DragEvent, type ReactNode } from "react";
+import { BackLink } from "~/components/BackLink";
 import { Connecting } from "~/components/Connecting";
 import { ErrorNote } from "~/components/ErrorNote";
 import { InviteLobby } from "~/components/InviteLobby";
@@ -28,15 +29,14 @@ export function DuelRoom({ code }: { code: string }) {
   const [randKey, setRandKey] = useState(0);
   const [shaking, setShaking] = useState(false);
   const [nums, setNums] = useState(false);
-  const [order, setOrder] = useState<Record<number, number[]>>({}); // per-column history order (local view only)
+  const [order, setOrder] = useState<Record<number, number[]>>({});
   const [rematchSlots, setRematchSlots] = useState(0);
   useEffect(() => {
     try {
       setNums(localStorage.getItem(NUMS_KEY) === "1");
-    } catch { }
+    } catch {}
   }, []);
 
-  // Each new phase starts with a clean draft and history order.
   const status = st?.status;
   useEffect(() => {
     setDraft(emptyDraft(n));
@@ -45,7 +45,6 @@ export function DuelRoom({ code }: { code: string }) {
     setOrder({});
   }, [status, n]);
 
-  // Confetti once when a game ends.
   const result = st?.result,
     you = st?.you;
   useEffect(() => {
@@ -76,7 +75,7 @@ export function DuelRoom({ code }: { code: string }) {
     setNums((v) => {
       try {
         localStorage.setItem(NUMS_KEY, v ? "0" : "1");
-      } catch { }
+      } catch {}
       return !v;
     });
 
@@ -174,7 +173,7 @@ export function DuelRoom({ code }: { code: string }) {
 
   // ----- pieces -----
   const slots = (
-    <div className={shaking ? "shake" : ""}>
+    <div className={`slots ${shaking ? "shake" : ""}`}>
       {draft.map((c, i) => (
         <Peg
           key={`${randKey}-${i}`}
@@ -213,8 +212,46 @@ export function DuelRoom({ code }: { code: string }) {
       ))}
     </div>
   );
+
+  const composer = (
+    title: string,
+    primary: { label: string; onClick: () => void },
+    opts?: { extras?: ReactNode; docked?: boolean },
+  ) => (
+    <div className={`${opts?.docked ? "dock" : "card"} palp`}>
+      <p>{title}</p>
+      {slots}
+      {palette}
+      <div className="actions">
+        <button type="button" className="dbtn ghost" onClick={clear}>
+          Clear
+        </button>
+        <button type="button" className="dbtn ghost" onClick={randomize}>
+          Randomize
+        </button>
+      </div>
+      <button
+        type="button"
+        className="dbtn primary"
+        disabled={!full}
+        onClick={primary.onClick}
+      >
+        {primary.label}
+      </button>
+      {opts?.extras}
+    </div>
+  );
+
+  // Mobile: you first. Desktop: seat order (class desktop-seats restores order).
+  const seatOrder =
+    me === 1 ? ([1, 0] as const) : ([0, 1] as const);
+
   const history = (p: PlayerView, i: number) => (
-    <div className="col" style={{ borderTop: `6px solid var(--p${i})` }}>
+    <div
+      className="col"
+      data-seat={i}
+      style={{ borderTop: `6px solid var(--p${i})` }}
+    >
       <b>
         {p.nickname}
         {me === i ? " (you)" : ""}
@@ -240,59 +277,69 @@ export function DuelRoom({ code }: { code: string }) {
             onClick={mine ? () => loadRow(i, k) : undefined}
             title={
               mine
-                ? "Drag onto your slots to copy it, onto another row to reorder, or tap to copy"
+                ? "Tap to copy, or drag onto slots / another row"
                 : "Drag onto another row to reorder"
             }
           >
-            <span style={{ opacity: 0.6, cursor: "grab" }}>⋮⋮</span>
-            {g.guess.map((c, j) => (
-              <Peg
-                key={j}
-                n={c}
-                nums={nums}
-                sm
-                draggable={mine}
-                onDragStart={mine ? (e) => dragPeg(e, c) : undefined}
-              />
-            ))}
-            <span style={{ width: 70 }}>
-              {Array.from({ length: g.exact }, (_, j) => (
-                <i
+            <span className="grip" aria-hidden>
+              ⋮⋮
+            </span>
+            <span className="pegs">
+              {g.guess.map((c, j) => (
+                <Peg
                   key={j}
-                  className="fb ex"
-                  title="Exact: right color, right position"
+                  n={c}
+                  nums={nums}
+                  sm
+                  draggable={mine}
+                  onDragStart={mine ? (e) => dragPeg(e, c) : undefined}
                 />
               ))}
-              {Array.from({ length: g.misplaced }, (_, j) => (
-                <i
-                  key={j}
-                  className="fb mi"
-                  title="Misplaced: right color, wrong position"
-                />
-              ))}
+            </span>
+            <span
+              className="fb-badge"
+              title={`${g.exact} exact, ${g.misplaced} misplaced`}
+            >
+              <span className="n">
+                <i className="fb ex" />
+                {g.exact}
+              </span>
+              <span className="n">
+                <i className="fb mi" />
+                {g.misplaced}
+              </span>
             </span>
           </div>
         );
       })}
     </div>
   );
+
   const histories = (
-    <div className="cols">{pl.map((p, i) => history(p, i))}</div>
+    <div className="cols you-first desktop-seats">
+      {seatOrder.map((i) => {
+        const p = pl[i];
+        return p ? history(p, i) : null;
+      })}
+    </div>
   );
+
   const legend = (
-    <p style={{ fontSize: ".9rem" }}>
-      <i className="fb ex" /> exact: right color &amp; position &nbsp;{" "}
-      <i className="fb mi" /> misplaced: right color, wrong position
-      <br />↕ Drag history rows up or down to group similar guesses (only
-      changes your own view).{" "}
-      <button className="dbtn" onClick={() => setOrder({})}>
-        ↺ Reset order
-      </button>
+    <p className="legend">
+      <i className="fb ex" /> exact &nbsp; <i className="fb mi" /> misplaced
+      <span className="hint-drag">
+        <br />
+        ↕ Drag rows to reorder (your view only).{" "}
+        <button type="button" className="dbtn" onClick={() => setOrder({})}>
+          Reset order
+        </button>
+      </span>
     </p>
   );
+
   const reveal = (p: PlayerView) => (
     <div className="card">
-      <b>{p.nickname}'s code</b>
+      <b>{p.nickname}&apos;s code</b>
       <br />
       {(p.secret ?? []).map((c, k) => (
         <span
@@ -306,92 +353,100 @@ export function DuelRoom({ code }: { code: string }) {
     </div>
   );
 
+  const composing = st.status === "playing" && mine;
+
+  const header =
+    st.status !== "lobby" ? (
+      <div className="room-head">
+        <BackLink />
+        <span className="room-code">{st.code}</span>
+        <button type="button" className="dbtn" onClick={toggleNums}>
+          {nums ? "Colors" : "Numbers"}
+        </button>
+      </div>
+    ) : null;
+
   return (
-    <div className="duel space-y-2 pt-2">
+    <div className={`duel pt-1${composing ? " has-dock" : ""}`}>
+      {header}
       <ErrorNote>{error}</ErrorNote>
 
       {st.status === "lobby" && <InviteLobby game="duel" code={st.code} />}
 
-      {st.status === "setup" && pl[me] &&
+      {st.status === "setup" &&
+        pl[me] &&
         (pl[me].ready ? (
           <div className="card">
-            <p>Code locked in! Waiting for {pl[1 - me]?.nickname ?? "opponent"}…</p>
-            <div className="bob">
+            <p>
+              Code locked in! Waiting for{" "}
+              {pl[1 - me]?.nickname ?? "opponent"}…
+            </p>
+            <div className="bob slots">
               {(pl[me].secret ?? []).map((c, i) => (
                 <Peg key={i} n={c} nums={nums} />
               ))}
             </div>
           </div>
         ) : (
-          <div className="card">
-            <p>Build your secret code</p>
-            {slots}
-            {palette}
-            <button className="dbtn" onClick={clear}>
-              Clear
-            </button>
-            <button className="dbtn" onClick={randomize}>
-              🎲 Randomize
-            </button>
-            <button className="dbtn" disabled={!full} onClick={submitSecret}>
-              Ready!
-            </button>
-          </div>
+          composer("Build your secret code", {
+            label: "Ready!",
+            onClick: submitSecret,
+          })
         ))}
+
 
       {st.status === "playing" && renderPlaying()}
 
       {st.status === "finished" && st.result && renderFinished()}
-
-      {st.status !== "lobby" && (
-        <button className="dbtn" onClick={toggleNums}>
-          {nums ? "🎨 Show colors" : "🔢 Show numbers"}
-        </button>
-      )}
     </div>
   );
 
-  // Plain render helpers (not components) so drag targets keep their identity between renders.
   function renderPlaying() {
     const eq = st!.firstSolver !== undefined;
+    const turnName = mine ? "Your turn" : `${pl[st!.turn]?.nickname ?? "…"}'s turn`;
     const fresh =
-      st!.round === 1 && pl[0].guesses.length + pl[1].guesses.length === 0;
+      st!.round === 1 &&
+      (pl[0]?.guesses.length ?? 0) + (pl[1]?.guesses.length ?? 0) === 0;
     return (
       <>
         <div
           className={`banner ${eq ? "eq" : ""}`}
           style={{ background: `var(--p${st!.turn})` }}
         >
-          {eq && "⚡ EQUALIZER! "}
-          {mine ? "Your turn" : `${pl[st!.turn].nickname}'s turn`} · Round{" "}
-          {st!.round}
+          {eq && <span className="chip eq-pill">Equalizer</span>}
+          <span className="chip">{turnName}</span>
+          <span className="chip">Round {st!.round}</span>
         </div>
         {fresh && (
           <>
             <div className="coin">🪙</div>
-            <p>{pl[st!.first].nickname} goes first!</p>
+            <p>{pl[st!.first]?.nickname ?? "Someone"} goes first!</p>
           </>
         )}
-        {mine ? (
-          <div className="card palp">
-            {slots}
-            {palette}
-            <button className="dbtn" onClick={clear}>
-              Clear
-            </button>
-            <button className="dbtn" disabled={!full} onClick={submitGuess}>
-              Submit guess
-            </button>
-            <p style={{ fontSize: ".85rem", margin: 6 }}>
-              💡 Drag a past guess (or a single peg) from the history into your
-              slots, or tap a row to copy it.
-            </p>
-          </div>
-        ) : (
-          <p className="bob">Waiting for {pl[st!.turn].nickname}…</p>
+        {!mine && (
+          <p className="bob">
+            Waiting for {pl[st!.turn]?.nickname ?? "opponent"}…
+          </p>
         )}
         {legend}
         {histories}
+        {mine &&
+          composer(
+            "Your guess",
+            { label: "Submit guess", onClick: submitGuess },
+            {
+              docked: true,
+              extras: (
+                <>
+                  <p className="hint hint-tap">Tap a history row to copy it.</p>
+                  <p className="hint hint-drag">
+                    Drag a past guess (or peg) into your slots, or tap a row to
+                    copy.
+                  </p>
+                </>
+              ),
+            },
+          )}
       </>
     );
   }
@@ -410,54 +465,62 @@ export function DuelRoom({ code }: { code: string }) {
               r.type === "draw" ? "#8b5cf6" : won ? "#22c55e" : "#64748b",
           }}
         >
-          {r.type === "draw"
-            ? "🤝 It's a draw!"
-            : won
-              ? "🏆 You cracked it — you win!"
-              : `😊 ${pl[r.winner!].nickname} wins. Good game!`}
+          <span className="chip">
+            {r.type === "draw"
+              ? "It's a draw!"
+              : won
+                ? "You cracked it — you win!"
+                : `${pl[r.winner!]?.nickname ?? "Opponent"} wins`}
+          </span>
         </div>
-        <div className="cols">
-          <div>{reveal(pl[0])}</div>
-          <div>{reveal(pl[1])}</div>
+        <div className="cols desktop-seats">
+          {pl[0] && <div data-seat="0">{reveal(pl[0])}</div>}
+          {pl[1] && <div data-seat="1">{reveal(pl[1])}</div>}
         </div>
         {legend}
         {histories}
-        {pl[me].rematch ? (
-          <p>Waiting for opponent… ({st!.rematchSlots} slots)</p>
-        ) : opp.rematch ? (
-          <>
-            <p>
-              {opp.nickname} wants a rematch with {st!.rematchSlots} slots!
-            </p>
-            <button
-              className="dbtn"
-              onClick={() => send({ type: "game:rematch" })}
-            >
-              ✅ Accept rematch
-            </button>
-          </>
-        ) : (
-          <p>
-            Next game:{" "}
-            <select
-              className="dselect"
-              value={next}
-              onChange={(e) => setRematchSlots(+e.target.value)}
-            >
-              {[4, 5].map((k) => (
-                <option key={k} value={k}>
-                  {k} slots · {k + 1} colors
-                </option>
-              ))}
-            </select>{" "}
-            <button
-              className="dbtn"
-              onClick={() => send({ type: "game:rematch", slots: next })}
-            >
-              🔄 Rematch
-            </button>
-          </p>
-        )}
+        <div className="card rematch">
+          {pl[me]?.rematch ? (
+            <p>Waiting for opponent… ({st!.rematchSlots} slots)</p>
+          ) : opp?.rematch ? (
+            <>
+              <p>
+                {opp.nickname} wants a rematch with {st!.rematchSlots} slots!
+              </p>
+              <button
+                type="button"
+                className="dbtn primary"
+                onClick={() => send({ type: "game:rematch" })}
+              >
+                Accept rematch
+              </button>
+            </>
+          ) : (
+            <>
+              <label>
+                Next game
+                <select
+                  className="dselect"
+                  value={next}
+                  onChange={(e) => setRematchSlots(+e.target.value)}
+                >
+                  {[4, 5].map((k) => (
+                    <option key={k} value={k}>
+                      {k} slots · {k + 1} colors
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                className="dbtn primary"
+                onClick={() => send({ type: "game:rematch", slots: next })}
+              >
+                Rematch
+              </button>
+            </>
+          )}
+        </div>
       </>
     );
   }
