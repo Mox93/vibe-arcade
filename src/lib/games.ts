@@ -31,7 +31,7 @@ export const GAMES: GameInfo[] = [
       "Hide a secret color code and crack your opponent's first. Beware the equalizer round!",
     players: "2 players",
     duration: "~10 min",
-    from: "#7c3aed",
-    to: "#f97316",
+    from: "#9b5de5",
+    to: "#ff9f1c",
   },
 ];

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./games/duel/duel.css";
 
 @theme {
   --color-candy-pink: #ff4fa3;
@@ -8,6 +7,15 @@
   --color-candy-ink: #2b1b4d;
   --color-candy-bg: #fff4fb;
   --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+}
+/* Candy flavors for Color Code Duel pegs. `static` so they exist even when only referenced via var(). */
+@theme static {
+  --color-peg-1: #ef4444;
+  --color-peg-2: #ff9f1c;
+  --color-peg-3: #ffd23f;
+  --color-peg-4: #4ccf6a;
+  --color-peg-5: #4f7cff;
+  --color-peg-6: #9b5de5;
 }
 body {
   margin: 0;
@@ -23,23 +31,29 @@ body {
   background: linear-gradient(160deg, #1e1b4b, #4c1d95 60%, #831843);
   background-attachment: fixed;
 }
-.theme-bingo {
+.theme-bingo,
+.theme-duel {
   --accent: #ff4fa3;
   --accent-2: #14c9b8;
   --title: #ff4fa3;
   color: var(--color-candy-ink);
   background: var(--color-candy-bg);
 }
-.theme-duel {
-  --accent: #ec4899;
-  --accent-2: #06b6d4;
-  --title: #fff;
-  color: #fff;
-  background: linear-gradient(135deg, #7c3aed, #db2777 55%, #f97316);
-  background-attachment: fixed;
-}
 
 @layer components {
+  /* Candy-ball gloss: one small highlight, top-left. */
+  .peg-face::after {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 16%;
+    width: 32%;
+    height: 20%;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.35);
+    transform: rotate(-30deg);
+    pointer-events: none;
+  }
   .btn {
     @apply rounded-2xl px-5 py-3 font-extrabold text-white shadow-[0_5px_0_rgba(43,27,77,.35)] active:translate-y-1 active:shadow-none transition-transform disabled:opacity-50;
     background: var(--accent);
