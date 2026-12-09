@@ -6,6 +6,7 @@ import { TurnStatus } from "./TurnStatus";
 import { duelClient, type DuelView } from "./client";
 import { isEmpty, isFull } from "./draft";
 import { PLAYER_COLORS } from "./players";
+import { playDuelSound } from "./sounds";
 import { useDraft } from "./useDraft";
 import { useFinePointer } from "./useFinePointer";
 import { useShake } from "~/lib/motion";
@@ -50,6 +51,7 @@ export function Play({ st, nums }: { st: DuelView; nums: boolean }) {
   const submit = () => {
     if (!mine) return;
     if (!full) return shake();
+    playDuelSound("submit");
     send({ type: "guess:submit", guess: draft.slots });
     dispatch({ type: "clear" });
   };

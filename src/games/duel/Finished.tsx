@@ -7,6 +7,7 @@ import { History } from "./History";
 import { SizePicker } from "./SizePicker";
 import { duelClient, type DuelView } from "./client";
 import { PLAYER_COLORS } from "./players";
+import { playDuelSound } from "./sounds";
 
 const send = duelClient.send;
 const COLORS = ["#ff4fa3", "#14c9b8", "#ffd23f"];
@@ -26,6 +27,8 @@ export function Finished({ st, nums }: { st: DuelView; nums: boolean }) {
   // Once per game end: keyed on primitives, so later broadcasts (rematch clicks, reconnects) don't refire it.
   const key = `${st.status}:${r.type}:${r.winner}:${me}`;
   useEffect(() => {
+    if (r.type === "draw" || r.winner === me) playDuelSound("win");
+    else playDuelSound("lose");
     if (r.type === "draw") {
       burst({ particleCount: 100, angle: 60, spread: 70, origin: { x: 0, y: 0.7 } });
       burst({ particleCount: 100, angle: 120, spread: 70, origin: { x: 1, y: 0.7 } });
