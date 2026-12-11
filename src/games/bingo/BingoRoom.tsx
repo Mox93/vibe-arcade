@@ -5,9 +5,11 @@ import confetti from "canvas-confetti";
 import { Connecting } from "~/components/Connecting";
 import { ErrorNote } from "~/components/ErrorNote";
 import { InviteLobby } from "~/components/InviteLobby";
+import { useStartSound } from "~/lib/sounds";
 import { useRoomSession } from "~/lib/useRoomSession";
 import { Board } from "./Board";
 import { bingoClient, type PlayerView, type RoomView } from "./client";
+import { bingoSounds } from "./sounds";
 
 const COLORS = ["var(--color-candy-pink)", "var(--color-candy-teal)"];
 const shuffle = () => {
@@ -23,6 +25,7 @@ const send = bingoClient.send;
 
 export function BingoRoom({ code }: { code: string }) {
   const { state, error } = useRoomSession(bingoClient, "bingo", code);
+  useStartSound(bingoSounds, state?.phase === "playing");
 
   if (!state) return <Connecting error={error} />;
   const me = state.players.find((p) => p.id === state.you)!;
@@ -165,14 +168,17 @@ function Play({
   }, [me.lines, opp.lines, finished]);
   const last: number | undefined = state.calledNumbers.at(-1);
   useEffect(() => {
-    if (finished && state.winnerId)
-      confetti({
-        particleCount: 160,
-        spread: 90,
-        origin: { y: 0.6 },
-        disableForReducedMotion: true,
-      });
-  }, [finished, state.winnerId]);
+    if (!finished || !state.winnerId) return;
+    bingoSounds.play(
+      state.winnerId === "draw" || state.winnerId === me.id ? "win" : "lose",
+    );
+    confetti({
+      particleCount: 160,
+      spread: 90,
+      origin: { y: 0.6 },
+      disableForReducedMotion: true,
+    });
+  }, [finished, state.winnerId, me.id]);
   const winner =
     state.winnerId === "draw"
       ? "It's a draw!"
@@ -251,7 +257,10 @@ function Play({
         dim={!myTurn && !finished}
         highlight={myLines}
         disabled={!myTurn || paused || finished}
-        onTap={(n) => send({ type: "game:pick", number: n })}
+        onTap={(n) => {
+          bingoSounds.play("submit");
+          send({ type: "game:pick", number: n });
+        }}
       />
       {finished && opp.board && (
         <>
