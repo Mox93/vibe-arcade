@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { completedLines } from "@server/games/bingo/game";
+import { completedLines } from "$/games/bingo/game";
 import confetti from "canvas-confetti";
 import { Connecting } from "~/components/Connecting";
 import { ErrorNote } from "~/components/ErrorNote";

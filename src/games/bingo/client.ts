@@ -1,4 +1,4 @@
-import type { viewFor } from "@server/games/bingo/game";
+import type { viewFor } from "$/games/bingo/game";
 import { createGameClient } from "~/lib/socket";
 
 export type RoomView = ReturnType<typeof viewFor>;

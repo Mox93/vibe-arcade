@@ -1,4 +1,4 @@
-import type { DuelView } from "@server/games/duel/game";
+import type { DuelView } from "$/games/duel/game";
 import { createGameClient } from "~/lib/socket";
 
 export type { DuelView };
