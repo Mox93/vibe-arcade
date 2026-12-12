@@ -26,7 +26,7 @@ export function History({
 
   return (
     <section className="space-y-3">
-      <div role="tablist" className="flex rounded-2xl bg-candy-ink/10 p-1">
+      <div role="tablist" className="flex rounded-2xl bg-fg/10 p-1">
         {order.map((pi, t) => {
           const active = tab === t;
           return (

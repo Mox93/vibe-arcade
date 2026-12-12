@@ -32,7 +32,7 @@ export function GuessRow({
             : undefined
         }
         onClick={canCopy ? onCopy : undefined}
-        className={`flex items-center gap-1.5 rounded-2xl border-4 border-candy-ink/15 bg-white px-2 py-1.5 ${canCopy ? "cursor-pointer hover:bg-candy-bg" : ""}`}
+        className={`flex items-center gap-1.5 rounded-2xl border-4 border-fg/15 bg-card px-2 py-1.5 ${canCopy ? "cursor-pointer hover:bg-candy-bg" : ""}`}
       >
         {canCopy ? (
           <button
@@ -42,12 +42,12 @@ export function GuessRow({
               e.stopPropagation();
               onCopy?.();
             }}
-            className="grid size-6 shrink-0 place-items-center rounded-full bg-candy-ink/10 text-xs font-extrabold"
+            className="grid size-6 shrink-0 place-items-center rounded-full bg-fg/10 text-xs font-extrabold"
           >
             {index}
           </button>
         ) : (
-          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-candy-ink/10 text-xs font-extrabold">{index}</span>
+          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-fg/10 text-xs font-extrabold">{index}</span>
         )}
         <div className="flex flex-1 justify-center gap-1">
           {guess.map((c, j) => (

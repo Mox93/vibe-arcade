@@ -38,7 +38,7 @@ export function NameForm({
         maxLength={16}
         placeholder="Your nickname"
         aria-label="Your nickname"
-        className="w-full rounded-2xl border-4 border-candy-ink/15 bg-white px-4 py-3 text-xl font-bold text-candy-ink"
+        className="w-full rounded-2xl border-4 border-fg/15 bg-card px-4 py-3 text-xl font-bold text-fg"
       />
       <ErrorNote>{error}</ErrorNote>
       <button type="submit" className="btn w-full" disabled={!name.trim()}>

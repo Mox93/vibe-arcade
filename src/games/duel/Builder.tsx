@@ -40,7 +40,7 @@ export function Builder({
       onDragEnter={fine ? () => setOver(true) : undefined}
       onDragLeave={fine ? (e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(false) : undefined}
       onDrop={fine ? dropGuess : undefined}
-      className={`space-y-3 rounded-2xl border-4 bg-white p-3 transition-opacity ${inactive ? "opacity-60" : ""} ${over ? "border-transparent outline-4 outline-dashed outline-candy-yellow" : "border-candy-ink/15"}`}
+      className={`space-y-3 rounded-2xl border-4 bg-card p-3 transition-opacity ${inactive ? "opacity-60" : ""} ${over ? "border-transparent outline-4 outline-dashed outline-candy-yellow" : "border-fg/15"}`}
     >
       <motion.div animate={shakeControls}>
         <SlotRow

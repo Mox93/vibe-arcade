@@ -17,7 +17,7 @@ export function SizePicker({ value, onChange, disabled }: { value: 4 | 5; onChan
             aria-checked={on}
             disabled={disabled}
             onClick={() => onChange(o.slots)}
-            className={`min-h-11 flex-1 rounded-2xl border-4 bg-white p-3 text-center font-extrabold text-candy-ink disabled:opacity-50 ${on ? "border-candy-pink ring-4 ring-candy-yellow" : "border-candy-ink/15"}`}
+            className={`min-h-11 flex-1 rounded-2xl border-4 bg-card p-3 text-center font-extrabold text-fg disabled:opacity-50 ${on ? "border-candy-pink ring-4 ring-candy-yellow" : "border-fg/15"}`}
           >
             <span className="block text-xl">{o.slots} slots</span>
             <span className="block text-sm opacity-70">{o.colors} colors</span>

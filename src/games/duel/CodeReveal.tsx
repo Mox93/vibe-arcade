@@ -5,7 +5,7 @@ import { Peg } from "./Peg";
 export function CodeReveal({ name, secret, color, nums, winner }: { name: string; secret: number[]; color: string; nums: boolean; winner: boolean }) {
   const reduce = useReducedMotion();
   return (
-    <div className={`relative overflow-hidden rounded-2xl border-4 border-candy-ink/15 bg-white p-3 text-center ${winner ? "ring-4 ring-candy-yellow" : ""}`}>
+    <div className={`relative overflow-hidden rounded-2xl border-4 border-fg/15 bg-card p-3 text-center ${winner ? "ring-4 ring-candy-yellow" : ""}`}>
       <p className="font-extrabold" style={{ color }}>
         {name}'s code
       </p>

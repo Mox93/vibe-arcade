@@ -39,7 +39,7 @@ export function Peg({ n, size = "lg", nums, selected, onClick, entrance = false,
   const def = n ? PEGS[n - 1] : null;
   const s = SIZE[size];
   const label = def ? `${def.label}, number ${n}` : "Empty slot";
-  const cls = `relative block shrink-0 rounded-full ${s.box} ${selected ? "ring-4 ring-candy-yellow" : ""} ${def ? "" : "border-4 border-candy-ink/15 bg-white"} ${className}`;
+  const cls = `relative block shrink-0 rounded-full ${s.box} ${selected ? "ring-4 ring-candy-yellow" : ""} ${def ? "" : "border-4 border-fg/15 bg-card"} ${className}`;
   const face = def && (
     <motion.span
       key={n}

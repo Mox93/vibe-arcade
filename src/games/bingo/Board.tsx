@@ -59,7 +59,7 @@ export function Board({
             }
             onClick={() => onTap?.(n as number, i)}
             style={hit ? { background: color, color: "white" } : undefined}
-            className={`relative aspect-square overflow-hidden rounded-2xl border-4 text-xl font-extrabold ${lit ? "ring-4 ring-candy-yellow" : ""} ${hit ? "border-transparent" : "border-candy-ink/15 bg-white"}`}
+            className={`relative aspect-square overflow-hidden rounded-2xl border-4 text-xl font-extrabold ${lit ? "ring-4 ring-candy-yellow" : ""} ${hit ? "border-transparent" : "border-fg/15 bg-card"}`}
           >
             {n ?? ""}
             {lit && (

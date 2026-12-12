@@ -24,7 +24,7 @@ export function Setup({ st, nums }: { st: DuelView; nums: boolean }) {
   if (me.ready)
     return (
       <>
-        <motion.div {...bob(reduce)} className="space-y-3 rounded-2xl border-4 border-candy-ink/15 bg-white p-4 text-center">
+        <motion.div {...bob(reduce)} className="space-y-3 rounded-2xl border-4 border-fg/15 bg-card p-4 text-center">
           <p className="text-lg font-extrabold">Code locked in! Waiting for {opp.nickname}…</p>
           <div className="flex justify-center gap-2">
             {(me.secret ?? []).map((c, i) => (
@@ -52,7 +52,7 @@ export function Setup({ st, nums }: { st: DuelView; nums: boolean }) {
             <button className="btn flex-1 !px-2 bg-candy-yellow !text-candy-ink" onClick={() => dispatch({ type: "random" })}>
               Randomize
             </button>
-            <button className="btn flex-1 !px-2 bg-candy-ink" disabled={isEmpty(draft)} onClick={() => dispatch({ type: "clear" })}>
+            <button className="btn flex-1 !px-2 bg-neutral-btn" disabled={isEmpty(draft)} onClick={() => dispatch({ type: "clear" })}>
               Clear
             </button>
             <button className="btn flex-1 !px-2 bg-candy-pink" disabled={!full} onClick={lock}>

@@ -27,7 +27,7 @@ function Chip({ p, i, me }: { p: PlayerView; i: number; me: number }) {
       <div className="text-sm">
         {g} {g === 1 ? "guess" : "guesses"}
       </div>
-      <div className="mt-1 h-2 rounded-full bg-candy-ink/10">
+      <div className="mt-1 h-2 rounded-full bg-fg/10">
         <div className="h-2 rounded-full transition-all" style={{ width: `${Math.min(100, g * 10)}%`, background: color }} />
       </div>
     </div>
@@ -83,7 +83,7 @@ export function Play({ st, nums }: { st: DuelView; nums: boolean }) {
         shakeControls={controls}
         actions={
           <>
-            <button className="btn flex-1 !px-2 bg-candy-ink" disabled={isEmpty(draft)} onClick={() => dispatch({ type: "clear" })}>
+            <button className="btn flex-1 !px-2 bg-neutral-btn" disabled={isEmpty(draft)} onClick={() => dispatch({ type: "clear" })}>
               Clear
             </button>
             <button className="btn flex-1 !px-2 bg-candy-pink aria-disabled:opacity-50" aria-disabled={!full} onClick={submit}>

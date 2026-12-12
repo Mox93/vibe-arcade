@@ -6,6 +6,9 @@
   --color-candy-yellow: #ffd23f;
   --color-candy-ink: #2b1b4d;
   --color-candy-bg: #fff4fb;
+  --color-card: #fff;
+  --color-fg: #2b1b4d;
+  --color-neutral-btn: #2b1b4d;
   --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
 }
 /* Candy flavors for Color Code Duel pegs. `static` so they exist even when only referenced via var(). */
@@ -36,8 +39,21 @@ body {
   --accent: #ff4fa3;
   --accent-2: #14c9b8;
   --title: #ff4fa3;
-  color: var(--color-candy-ink);
+  color: var(--color-fg);
   background: var(--color-candy-bg);
+}
+
+/* ---- Dark mode ---- */
+.dark {
+  color-scheme: dark;
+  --color-card: #2a1f4d;
+  --color-fg: #f3ebff;
+  --color-candy-bg: #150e2e;
+  --color-neutral-btn: #5a4a8f;
+}
+.dark .theme-arcade {
+  background: linear-gradient(160deg, #0b0820, #1f1147 60%, #3d0b27);
+  background-attachment: fixed;
 }
 
 @layer components {

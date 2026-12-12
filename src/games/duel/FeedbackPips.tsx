@@ -3,9 +3,9 @@ import { popKeyframes } from "~/lib/motion";
 import { diceLayout, pipKinds, pipLabel } from "./pips";
 
 const KIND = {
-  exact: "bg-candy-ink",
-  misplaced: "border-2 border-candy-ink bg-white",
-  unused: "bg-candy-ink/10",
+  exact: "bg-fg",
+  misplaced: "border-2 border-fg bg-card",
+  unused: "bg-fg/10",
 };
 
 // All pegs are 12px. The 44px box keeps rows aligned; padding shrinks the grid to 32px (2x2, 8px gap) or 36px (3x3, touching).

@@ -104,7 +104,7 @@ function Setup({
           Randomize
         </button>
         <button
-          className="btn flex-1 !px-2 bg-candy-ink"
+          className="btn flex-1 !px-2 bg-neutral-btn"
           disabled={me.ready || cells.every((c) => c == null)}
           onClick={() => setCells(Array(25).fill(null))}
         >
@@ -197,7 +197,7 @@ function Play({
           >
             {p.name}
             {k === 0 ? " (you)" : ""}: {p.lines}/5
-            <div className="mt-1 h-2 w-28 rounded-full bg-candy-ink/10">
+            <div className="mt-1 h-2 w-28 rounded-full bg-fg/10">
               <div
                 className="h-2 rounded-full transition-all"
                 style={{
