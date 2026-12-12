@@ -35,12 +35,12 @@ export function createSounds<N extends string>(urls: Record<N, string>) {
   };
 }
 
-/** The sound set every game uses so far (files live in public/sounds/duel/). */
+/** The sound set every game uses so far (files live in public/sounds/). */
 export const STANDARD_SOUNDS = {
-  start: "/sounds/duel/start.wav",
-  submit: "/sounds/duel/submit.wav",
-  win: "/sounds/duel/win.wav",
-  lose: "/sounds/duel/lose.wav",
+  start: "/sounds/start.wav",
+  submit: "/sounds/submit.wav",
+  win: "/sounds/win.wav",
+  lose: "/sounds/lose.wav",
 } as const;
 export type StandardSound = keyof typeof STANDARD_SOUNDS;
 
