@@ -11,7 +11,7 @@ export function CoinFlip({ firstName, firstIndex }: { firstName: string; firstIn
         animate={{ rotateY: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
         style={{ transformPerspective: 600 }}
-        className="grid size-16 place-items-center rounded-full bg-candy-yellow text-3xl font-extrabold shadow-[0_4px_0_rgba(43,27,77,.3)]"
+        className="grid size-16 place-items-center rounded-full bg-candy-yellow text-3xl font-extrabold text-candy-ink shadow-[0_4px_0_rgba(43,27,77,.3)]"
       >
         ★
       </motion.div>

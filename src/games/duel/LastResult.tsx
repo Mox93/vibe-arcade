@@ -13,7 +13,7 @@ export function LastResult({ last, count, total }: { last?: { exact: number; mis
             key={count}
             {...dropIn(reduce)}
             exit={{ opacity: 0 }}
-            className="flex items-center gap-3 rounded-full bg-candy-yellow px-4 py-2 font-extrabold shadow-[0_4px_0_rgba(43,27,77,.3)]"
+            className="flex items-center gap-3 rounded-full bg-candy-yellow px-4 py-2 font-extrabold text-candy-ink shadow-[0_4px_0_rgba(43,27,77,.3)] [--color-fg:var(--color-candy-ink)] [--color-card:#fff]"
           >
             <FeedbackPips exact={last.exact} misplaced={last.misplaced} total={total} animate />
             <span>

@@ -243,7 +243,7 @@ function Play({
               animate={{ y: 0, scale: 1, opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ type: "spring", bounce: 0.6 }}
-              className="grid h-14 w-14 place-items-center rounded-full bg-candy-yellow text-2xl font-extrabold shadow-[0_4px_0_rgba(43,27,77,.3)]"
+              className="grid h-14 w-14 place-items-center rounded-full bg-candy-yellow text-2xl font-extrabold text-candy-ink shadow-[0_4px_0_rgba(43,27,77,.3)]"
             >
               {last}
             </motion.div>
