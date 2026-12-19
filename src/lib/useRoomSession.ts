@@ -13,13 +13,17 @@ export function useGameNav(game: GameId) {
       nav(
         game === "bingo"
           ? { to: "/bingo/room/$code", params: { code } }
-          : { to: "/duel/room/$code", params: { code } },
+          : game === "duel"
+            ? { to: "/duel/room/$code", params: { code } }
+            : { to: "/battleship/room/$code", params: { code } },
       ),
     toJoin: (code: string) =>
       nav(
         game === "bingo"
           ? { to: "/bingo/join/$code", params: { code } }
-          : { to: "/duel/join/$code", params: { code } },
+          : game === "duel"
+            ? { to: "/duel/join/$code", params: { code } }
+            : { to: "/battleship/join/$code", params: { code } },
       ),
   };
 }

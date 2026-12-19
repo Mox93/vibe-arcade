@@ -1,6 +1,6 @@
 /** Catalog shown on the game listing page. Add a game here to list it. */
 export interface GameInfo {
-  id: "bingo" | "duel";
+  id: "bingo" | "duel" | "battleship";
   title: string;
   emoji: string;
   tagline: string;
@@ -33,5 +33,16 @@ export const GAMES: GameInfo[] = [
     duration: "~10 min",
     from: "#9b5de5",
     to: "#ff9f1c",
+  },
+  {
+    id: "battleship",
+    title: "Battleship",
+    emoji: "🚢",
+    tagline:
+      "Hide your fleet, then take turns firing at the grid. Sink all five enemy ships to win.",
+    players: "2 players",
+    duration: "~15 min",
+    from: "#4f7cff",
+    to: "#14c9b8",
   },
 ];

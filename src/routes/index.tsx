@@ -40,5 +40,7 @@ function GameCard({ game }: { game: GameInfo }) {
   // Explicit branches keep each `to` a literal so the router can type-check it.
   return game.id === "bingo"
     ? <Link to="/bingo" className={cls} style={style}>{body}</Link>
-    : <Link to="/duel" className={cls} style={style}>{body}</Link>;
+    : game.id === "duel"
+      ? <Link to="/duel" className={cls} style={style}>{body}</Link>
+      : <Link to="/battleship" className={cls} style={style}>{body}</Link>;
 }

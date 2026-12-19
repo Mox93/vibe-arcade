@@ -35,7 +35,8 @@ body {
   background-attachment: fixed;
 }
 .theme-bingo,
-.theme-duel {
+.theme-duel,
+.theme-battleship {
   --accent: #ff4fa3;
   --accent-2: #14c9b8;
   --title: #ff4fa3;
