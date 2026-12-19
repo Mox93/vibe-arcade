@@ -1,7 +1,7 @@
 import { GameError } from "../../core";
 
 export type Phase = "lobby" | "setup" | "playing" | "finished";
-export interface Player { id: string; name: string; token: string; board: number[] | null; ready: boolean; connected: boolean }
+export interface Player { id: string; name: string; token: string; board: number[] | null; ready: boolean; connected: boolean; rematch?: boolean }
 export interface Room { code: string; phase: Phase; players: Player[]; calledNumbers: number[]; turnPlayerId: string | null; winnerId: string | "draw" | null }
 
 export { GameError };
@@ -79,10 +79,12 @@ export function pick(room: Room, id: string, n: unknown) {
   else room.turnPlayerId = room.players.find((p) => p.id !== id)!.id;
 }
 
-export function rematch(room: Room) {
+export function rematch(room: Room, id: string) {
   if (room.phase !== "finished") throw new GameError("Game not finished");
+  player(room, id).rematch = true;
+  if (room.players.length < 2 || !room.players.every((p) => p.rematch)) return;
   room.phase = "setup"; room.calledNumbers = []; room.turnPlayerId = null; room.winnerId = null;
-  room.players.forEach((p) => { p.board = null; p.ready = false; });
+  room.players.forEach((p) => { p.board = null; p.ready = false; p.rematch = false; });
 }
 
 /** Per-player view: the opponent's board stays hidden until the game ends. */
@@ -92,7 +94,7 @@ export function viewFor(room: Room, viewerId: string) {
     code: room.code, phase: room.phase, calledNumbers: room.calledNumbers,
     turnPlayerId: room.turnPlayerId, winnerId: room.winnerId, you: viewerId,
     players: room.players.map((p) => ({
-      id: p.id, name: p.name, ready: p.ready, connected: p.connected, hasBoard: !!p.board,
+      id: p.id, name: p.name, ready: p.ready, connected: p.connected, hasBoard: !!p.board, rematch: !!p.rematch,
       lines: p.board ? completedLines(p.board, called).length : 0,
       board: p.id === viewerId || room.phase === "finished" ? p.board : null,
       winningLines: room.phase === "finished" && p.board ? completedLines(p.board, called) : undefined,

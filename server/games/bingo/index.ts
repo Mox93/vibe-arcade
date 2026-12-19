@@ -20,7 +20,7 @@ export const bingo: GameServer<Room, ReturnType<typeof viewFor>> = {
       case "game:pick":
         pick(room, pid, m.number);
         return { extra: { type: "number:called", number: m.number, by: pid } };
-      case "game:rematch": return void rematch(room);
+      case "game:rematch": return void rematch(room, pid);
       default: throw new GameError("Unknown message");
     }
   },
