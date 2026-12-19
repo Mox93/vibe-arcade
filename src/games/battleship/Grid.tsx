@@ -18,11 +18,11 @@ function face(c: CellView) {
   if (c.mark === "ok") return "border-transparent bg-candy-yellow";
   if (c.mark === "bad") return `border-transparent ${RED} opacity-60`;
   if (c.shot === "hit") return c.sunk ? "border-transparent bg-fg text-card" : `border-transparent ${RED} text-white`;
-  if (c.shot === "miss") return "border-fg/15 bg-fg/10 text-fg/50";
+  if (c.shot === "miss") return "border-fg/30 bg-fg/25 text-fg";
   if (c.ship) return "border-transparent bg-candy-teal";
   return "border-fg/15 bg-card";
 }
-const glyph = (c: CellView) => (c.shot === "hit" ? "✖" : c.shot === "miss" ? "•" : c.mark === "target" && !c.ship ? "◎" : "");
+const glyph = (c: CellView) => (c.shot === "hit" ? "✖" : c.shot === "miss" ? "●" : c.mark === "target" && !c.ship ? "◎" : "");
 const describe = (c: CellView) =>
   c.shot === "hit" ? (c.sunk ? "sunk ship" : "hit") : c.shot === "miss" ? "miss" : c.ship ? "ship" : "open water";
 
@@ -72,7 +72,7 @@ export function Grid({
                 className={`relative grid aspect-square place-items-center rounded-md border-2 text-sm font-extrabold leading-none ${face(c)} ${c.mark === "target" ? "z-10 ring-4 ring-candy-yellow" : ""} ${live ? "cursor-pointer" : ""}`}
               >
                 {c.shot ? (
-                  <motion.span aria-hidden {...place(reduce)}>
+                  <motion.span aria-hidden {...place(reduce)} className={c.shot === "miss" ? "text-[9px]" : ""}>
                     {glyph(c)}
                   </motion.span>
                 ) : (
