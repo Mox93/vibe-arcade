@@ -33,7 +33,8 @@ test("first to 5 lines wins, reveal + rematch", () => {
   expect(r.phase).toBe("finished");
   expect(r.winnerId).not.toBeNull();
   expect(viewFor(r, a.id).players.every((p) => p.board)).toBe(true);
-  rematch(r); expect(r.phase).toBe("setup"); expect(r.players[0].board).toBeNull();
+  rematch(r, a.id); expect(r.phase).toBe("finished"); // waits for the opponent
+  rematch(r, b.id); expect(r.phase).toBe("setup"); expect(r.players[0].board).toBeNull();
 });
 
 test("reconnect via token and pause on disconnect", () => {

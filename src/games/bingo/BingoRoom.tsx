@@ -273,9 +273,14 @@ function Play({
           />
           <button
             className="btn w-full bg-candy-teal"
+            disabled={me.rematch}
             onClick={() => send({ type: "game:rematch" })}
           >
-            Rematch
+            {me.rematch
+              ? `Waiting for ${opp.name}…`
+              : opp.rematch
+                ? `Accept ${opp.name}'s rematch`
+                : "Rematch"}
           </button>
         </>
       )}
