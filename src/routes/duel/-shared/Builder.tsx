@@ -9,12 +9,11 @@ import { useFinePointer } from "./useFinePointer";
 
 /** The white card with slots, palette and an action row. Shared by Setup and Play. */
 export function Builder({
-  draft, flip, dispatch, nums, colors, full, onEnter, inactive, shakeControls, actions,
+  draft, flip, dispatch, colors, full, onEnter, inactive, shakeControls, actions,
 }: {
   draft: Draft;
   flip: number;
   dispatch: Dispatch<DraftAction>;
-  nums: boolean;
   colors: number;
   full: boolean;
   onEnter: () => void;
@@ -46,7 +45,6 @@ export function Builder({
         <SlotRow
           slots={draft.slots}
           sel={draft.sel}
-          nums={nums}
           flipKey={flip}
           fine={fine}
           onSelect={(i) => dispatch({ type: "tap", i })}
@@ -54,7 +52,7 @@ export function Builder({
           onDropPeg={(i, color) => dispatch({ type: "set", i, color })}
         />
       </motion.div>
-      <Palette colors={colors} nums={nums} fine={fine} onPick={(color) => dispatch({ type: "put", color })} />
+      <Palette colors={colors} fine={fine} onPick={(color) => dispatch({ type: "put", color })} />
       <div className="flex gap-2" data-actions>
         {actions}
       </div>

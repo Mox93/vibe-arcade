@@ -4,27 +4,25 @@ import { tap } from "~/lib/motion";
 
 /** Candy flavors. Colors live in styles.css as --color-peg-N. */
 export const PEGS = [
-  { flavor: "Cherry", label: "Red circle", shape: "●", glyph: "text-white" },
-  { flavor: "Orange", label: "Orange square", shape: "■", glyph: "text-candy-ink" },
-  { flavor: "Lemon", label: "Yellow triangle", shape: "▲", glyph: "text-candy-ink" },
-  { flavor: "Lime", label: "Green star", shape: "★", glyph: "text-candy-ink" },
-  { flavor: "Blueberry", label: "Blue diamond", shape: "◆", glyph: "text-white" },
-  { flavor: "Grape", label: "Purple hexagon", shape: "⬢", glyph: "text-white" },
+  { flavor: "Cherry", label: "Red", glyph: "text-white" },
+  { flavor: "Orange", label: "Orange", glyph: "text-candy-ink" },
+  { flavor: "Lemon", label: "Yellow", glyph: "text-candy-ink" },
+  { flavor: "Lime", label: "Green", glyph: "text-candy-ink" },
+  { flavor: "Blueberry", label: "Blue", glyph: "text-white" },
+  { flavor: "Grape", label: "Purple", glyph: "text-white" },
 ] as const;
 
 type Size = "lg" | "sm" | "xs";
-const SIZE: Record<Size, { box: string; glyph: string; big: string }> = {
-  lg: { box: "aspect-square w-full max-w-16 mx-auto", glyph: "text-2xl", big: "text-2xl" },
-  sm: { box: "size-9", glyph: "text-lg", big: "text-lg" },
-  xs: { box: "size-7", glyph: "text-sm", big: "text-sm" },
+const SIZE: Record<Size, { box: string; text: string }> = {
+  lg: { box: "aspect-square w-full max-w-16 mx-auto", text: "text-2xl" },
+  sm: { box: "size-9", text: "text-lg" },
+  xs: { box: "size-7", text: "text-sm" },
 };
 
 interface PegProps {
   /** 1-based color number; omit/null for an empty slot. */
   n?: number | null;
   size?: Size;
-  /** Show the number instead of the shape. */
-  nums?: boolean;
   selected?: boolean;
   onClick?: (e: MouseEvent<HTMLElement>) => void;
   /** Entrance animation for the colored face (replayed whenever the color changes). */
@@ -34,7 +32,7 @@ interface PegProps {
 }
 
 /** A "candy ball": button when interactive, labelled image when decorative. */
-export function Peg({ n, size = "lg", nums, selected, onClick, entrance = false, tabIndex, className = "" }: PegProps) {
+export function Peg({ n, size = "lg", selected, onClick, entrance = false, tabIndex, className = "" }: PegProps) {
   const reduce = useReducedMotion();
   const def = n ? PEGS[n - 1] : null;
   const s = SIZE[size];
@@ -47,14 +45,7 @@ export function Peg({ n, size = "lg", nums, selected, onClick, entrance = false,
       className={`peg-face absolute inset-0 flex flex-col items-center justify-center rounded-full font-extrabold leading-none shadow-[0_4px_0_rgba(43,27,77,.3)] ${def.glyph}`}
       style={{ background: `var(--color-peg-${n})` }}
     >
-      {nums ? (
-        <span className={s.big}>{n}</span>
-      ) : (
-        <>
-          <span className={s.glyph}>{def.shape}</span>
-          {size === "lg" && <small className="mt-0.5 text-[10px]">{n}</small>}
-        </>
-      )}
+      <span className={s.text}>{n}</span>
     </motion.span>
   );
   if (onClick)

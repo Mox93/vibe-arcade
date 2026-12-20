@@ -14,7 +14,7 @@ const COLORS = ["#ff4fa3", "#14c9b8", "#ffd23f"];
 const burst = (o: confetti.Options) =>
   confetti({ shapes: ["star"], colors: COLORS, disableForReducedMotion: true, ...o });
 
-export function Finished({ st, nums }: { st: DuelView; nums: boolean }) {
+export function Finished({ st }: { st: DuelView }) {
   const reduce = useReducedMotion();
   const me = st.you;
   const pl = st.players;
@@ -50,9 +50,9 @@ export function Finished({ st, nums }: { st: DuelView; nums: boolean }) {
         {text}
       </motion.p>
       {[0, 1].map((i) => (
-        <CodeReveal key={i} name={pl[i].nickname} secret={pl[i].secret ?? []} color={PLAYER_COLORS[i]} nums={nums} winner={isWinner(i)} />
+        <CodeReveal key={i} name={pl[i].nickname} secret={pl[i].secret ?? []} color={PLAYER_COLORS[i]} winner={isWinner(i)} />
       ))}
-      <History players={pl} me={me} nums={nums} canCopy={false} />
+      <History players={pl} me={me} canCopy={false} />
       {pl[me].rematch ? (
         <div className="space-y-3">
           <motion.p {...bob(reduce)} className="text-center text-lg font-extrabold">

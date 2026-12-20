@@ -1,6 +1,14 @@
 import { Peg } from "./Peg";
 
-export function Palette({ colors, nums, fine, onPick }: { colors: number; nums: boolean; fine: boolean; onPick: (c: number) => void }) {
+export function Palette({
+  colors,
+  fine,
+  onPick,
+}: {
+  colors: number;
+  fine: boolean;
+  onPick: (c: number) => void;
+}) {
   return (
     <div
       role="group"
@@ -21,7 +29,7 @@ export function Palette({ colors, nums, fine, onPick }: { colors: number; nums: 
               : undefined
           }
         >
-          <Peg n={i + 1} nums={nums} onClick={() => onPick(i + 1)} />
+          <Peg n={i + 1} onClick={() => onPick(i + 1)} />
         </div>
       ))}
     </div>

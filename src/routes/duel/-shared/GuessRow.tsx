@@ -5,13 +5,12 @@ import { Peg } from "./Peg";
 
 /** One past guess. Tap the row to copy it, a single peg to use just that color. */
 export function GuessRow({
-  index, guess, exact, misplaced, nums, canCopy, drag, animate, onCopy, onPickColor,
+  index, guess, exact, misplaced, canCopy, drag, animate, onCopy, onPickColor,
 }: {
   index: number;
   guess: number[];
   exact: number;
   misplaced: number;
-  nums: boolean;
   canCopy: boolean;
   drag?: boolean;
   animate?: boolean;
@@ -55,7 +54,6 @@ export function GuessRow({
               key={j}
               n={c}
               size="sm"
-              nums={nums}
               onClick={
                 canCopy
                   ? (e) => {

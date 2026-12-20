@@ -8,7 +8,7 @@ import { useDraft } from "./useDraft";
 
 const send = duelClient.send;
 
-export function Setup({ st, nums }: { st: DuelView; nums: boolean }) {
+export function Setup({ st }: { st: DuelView }) {
   const reduce = useReducedMotion();
   const me = st.players[st.you];
   const opp = st.players[1 - st.you];
@@ -28,7 +28,7 @@ export function Setup({ st, nums }: { st: DuelView; nums: boolean }) {
           <p className="text-lg font-extrabold">Code locked in! Waiting for {opp.nickname}…</p>
           <div className="flex justify-center gap-2">
             {(me.secret ?? []).map((c, i) => (
-              <Peg key={i} n={c} size="sm" nums={nums} />
+              <Peg key={i} n={c} size="sm" />
             ))}
           </div>
         </motion.div>
@@ -43,7 +43,6 @@ export function Setup({ st, nums }: { st: DuelView; nums: boolean }) {
         draft={draft}
         flip={flip}
         dispatch={dispatch}
-        nums={nums}
         colors={st.slots + 1}
         full={full}
         onEnter={lock}

@@ -5,11 +5,10 @@ import type { DuelView } from "./client";
 
 /** Segmented tabs (You / opponent) over each player's guesses, newest first. */
 export function History({
-  players, me, nums, canCopy, drag, onCopy, onPickColor,
+  players, me, canCopy, drag, onCopy, onPickColor,
 }: {
   players: DuelView["players"];
   me: number;
-  nums: boolean;
   canCopy: boolean;
   drag?: boolean;
   onCopy?: (guess: number[]) => void;
@@ -57,7 +56,6 @@ export function History({
                 key={k}
                 index={k + 1}
                 {...gs[k]}
-                nums={nums}
                 canCopy={canCopy}
                 drag={drag}
                 animate={k >= initial.current[t]}

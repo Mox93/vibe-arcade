@@ -7,11 +7,10 @@ const over = "outline-4 outline-dashed outline-candy-yellow";
 
 /** The N code slots. Roving tab order; arrows move, taps select/clear, pegs can be dropped on (fine pointers). */
 export function SlotRow({
-  slots, sel, nums, flipKey, fine, onSelect, onMove, onDropPeg,
+  slots, sel, flipKey, fine, onSelect, onMove, onDropPeg,
 }: {
   slots: (number | null)[];
   sel: number;
-  nums: boolean;
   flipKey: number;
   fine: boolean;
   onSelect: (i: number) => void;
@@ -65,7 +64,6 @@ export function SlotRow({
         >
           <Peg
             n={c}
-            nums={nums}
             selected={i === sel}
             tabIndex={i === sel ? 0 : -1}
             entrance={flipping ? flipIn(reduce, i) : place(reduce)}

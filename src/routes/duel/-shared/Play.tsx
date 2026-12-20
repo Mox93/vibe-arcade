@@ -34,7 +34,7 @@ function Chip({ p, i, me }: { p: PlayerView; i: number; me: number }) {
   );
 }
 
-export function Play({ st, nums }: { st: DuelView; nums: boolean }) {
+export function Play({ st }: { st: DuelView }) {
   const me = st.you;
   const pl = st.players;
   const opp = pl[1 - me];
@@ -75,7 +75,6 @@ export function Play({ st, nums }: { st: DuelView; nums: boolean }) {
         draft={draft}
         flip={flip}
         dispatch={dispatch}
-        nums={nums}
         colors={st.slots + 1}
         full={full}
         onEnter={submit}
@@ -95,7 +94,6 @@ export function Play({ st, nums }: { st: DuelView; nums: boolean }) {
       <History
         players={pl}
         me={me}
-        nums={nums}
         canCopy={mine}
         drag={mine && fine}
         onCopy={(guess) => dispatch({ type: "load", guess })}
