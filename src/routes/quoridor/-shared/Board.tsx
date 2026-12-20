@@ -102,7 +102,7 @@ export function Board({
               type="button"
               aria-label={`Move to column ${x + 1}, row ${y + 1}`}
               onClick={() => onMove({ x, y })}
-              className={`${cls} !border-candy-yellow ring-candy-yellow cursor-pointer ring-2`}
+              className={`${cls} border-candy-yellow! ring-candy-yellow cursor-pointer ring-2`}
               style={style}
             >
               {pawn}

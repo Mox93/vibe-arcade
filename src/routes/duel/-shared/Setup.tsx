@@ -57,20 +57,20 @@ export function Setup({ st }: { st: DuelView }) {
         actions={
           <>
             <button
-              className="btn bg-candy-yellow !text-candy-ink flex-1 !px-2"
+              className="btn bg-candy-yellow text-candy-ink! flex-1 px-2!"
               onClick={() => dispatch({ type: "random" })}
             >
               Randomize
             </button>
             <button
-              className="btn bg-neutral-btn flex-1 !px-2"
+              className="btn bg-neutral-btn flex-1 px-2!"
               disabled={isEmpty(draft)}
               onClick={() => dispatch({ type: "clear" })}
             >
               Clear
             </button>
             <button
-              className="btn bg-candy-pink flex-1 !px-2"
+              className="btn bg-candy-pink flex-1 px-2!"
               disabled={!full}
               onClick={lock}
             >

@@ -181,7 +181,7 @@ export function Play({ st }: { st: QuoridorView }) {
               </p>
               <div className="flex gap-2">
                 <button
-                  className="btn bg-neutral-btn flex-1 !px-2"
+                  className="btn bg-neutral-btn flex-1 px-2!"
                   onClick={() =>
                     setOrientation((o) =>
                       o === "horizontal" ? "vertical" : "horizontal",
@@ -191,7 +191,7 @@ export function Play({ st }: { st: QuoridorView }) {
                   Rotate ({orientation === "horizontal" ? "━" : "┃"})
                 </button>
                 <button
-                  className="btn bg-candy-pink flex-1 !px-2"
+                  className="btn bg-candy-pink flex-1 px-2!"
                   disabled={!wall || !!err}
                   onClick={() => {
                     if (!wall || err) return;

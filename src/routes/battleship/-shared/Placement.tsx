@@ -136,11 +136,11 @@ export function Placement({ st }: { st: BattleshipView }) {
         onLeave={() => setHover(null)}
       />
       <div className="flex gap-2">
-        <button className="btn bg-neutral-btn flex-1 !px-2" onClick={rotate}>
+        <button className="btn bg-neutral-btn flex-1 px-2!" onClick={rotate}>
           Rotate
         </button>
         <button
-          className="btn bg-neutral-btn flex-1 !px-2"
+          className="btn bg-neutral-btn flex-1 px-2!"
           disabled={!cur}
           onClick={() => send({ type: "ship:remove", ship: sel })}
         >
@@ -149,13 +149,13 @@ export function Placement({ st }: { st: BattleshipView }) {
       </div>
       <div className="flex gap-2">
         <button
-          className="btn bg-candy-yellow !text-candy-ink flex-1 !px-2"
+          className="btn bg-candy-yellow text-candy-ink! flex-1 px-2!"
           onClick={() => send({ type: "fleet:randomize" })}
         >
           Randomize
         </button>
         <button
-          className="btn bg-candy-pink flex-1 !px-2"
+          className="btn bg-candy-pink flex-1 px-2!"
           disabled={!complete}
           onClick={() => send({ type: "fleet:confirm" })}
         >

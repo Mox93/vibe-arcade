@@ -102,7 +102,7 @@ function Setup({
       />
       <div className="flex gap-2">
         <button
-          className="btn bg-candy-yellow !text-candy-ink flex-1 !px-2"
+          className="btn bg-candy-yellow text-candy-ink! flex-1 px-2!"
           disabled={me.ready}
           onClick={() => {
             setShuffleKey((k) => k + 1);
@@ -112,14 +112,14 @@ function Setup({
           Randomize
         </button>
         <button
-          className="btn bg-neutral-btn flex-1 !px-2"
+          className="btn bg-neutral-btn flex-1 px-2!"
           disabled={me.ready || cells.every((c) => c == null)}
           onClick={() => setCells(Array(25).fill(null))}
         >
           Clear
         </button>
         <button
-          className="btn bg-candy-pink flex-1 !px-2"
+          className="btn bg-candy-pink flex-1 px-2!"
           disabled={!full || me.ready}
           onClick={() => send({ type: "board:ready" })}
         >
