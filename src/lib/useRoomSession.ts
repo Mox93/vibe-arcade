@@ -4,31 +4,21 @@ import type { GameClient } from "./socket";
 import type { GameInfo } from "./games";
 
 type GameId = GameInfo["id"];
+type GamePath = "room" | "join";
 
-/** Typed navigation between a game's pages (kept explicit so the router can check every path). */
+/** Typed navigation between a game's pages. */
 export function useGameNav(game: GameId) {
-  const nav = useNavigate();
+  const navigate = useNavigate();
+
+  const to = (path: GamePath, code: string) =>
+    navigate({
+      to: `/${game}/${path}/$code`,
+      params: { code },
+    });
+
   return {
-    toRoom: (code: string) =>
-      nav(
-        game === "bingo"
-          ? { to: "/bingo/room/$code", params: { code } }
-          : game === "duel"
-            ? { to: "/duel/room/$code", params: { code } }
-            : game === "battleship"
-              ? { to: "/battleship/room/$code", params: { code } }
-              : { to: "/quoridor/room/$code", params: { code } },
-      ),
-    toJoin: (code: string) =>
-      nav(
-        game === "bingo"
-          ? { to: "/bingo/join/$code", params: { code } }
-          : game === "duel"
-            ? { to: "/duel/join/$code", params: { code } }
-            : game === "battleship"
-              ? { to: "/battleship/join/$code", params: { code } }
-              : { to: "/quoridor/join/$code", params: { code } },
-      ),
+    toRoom: (code: string) => to("room", code),
+    toJoin: (code: string) => to("join", code),
   };
 }
 
