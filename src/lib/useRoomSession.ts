@@ -15,7 +15,9 @@ export function useGameNav(game: GameId) {
           ? { to: "/bingo/room/$code", params: { code } }
           : game === "duel"
             ? { to: "/duel/room/$code", params: { code } }
-            : { to: "/battleship/room/$code", params: { code } },
+            : game === "battleship"
+              ? { to: "/battleship/room/$code", params: { code } }
+              : { to: "/quoridor/room/$code", params: { code } },
       ),
     toJoin: (code: string) =>
       nav(
@@ -23,7 +25,9 @@ export function useGameNav(game: GameId) {
           ? { to: "/bingo/join/$code", params: { code } }
           : game === "duel"
             ? { to: "/duel/join/$code", params: { code } }
-            : { to: "/battleship/join/$code", params: { code } },
+            : game === "battleship"
+              ? { to: "/battleship/join/$code", params: { code } }
+              : { to: "/quoridor/join/$code", params: { code } },
       ),
   };
 }

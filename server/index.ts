@@ -26,10 +26,11 @@ const genCode = () => {
 
 const send = (ws: ServerWebSocket<Ctx>, msg: object) =>
   ws.send(JSON.stringify(msg));
-const broadcast = (e: Entry, extra?: object) => {
+const broadcast = (e: Entry, extra?: object | object[]) => {
+  const extras = Array.isArray(extra) ? extra : extra ? [extra] : [];
   for (const [pid, ws] of e.seats) {
     send(ws, { type: "room:state", state: e.game.view(e.room, pid) });
-    if (extra) send(ws, extra);
+    extras.forEach((x) => send(ws, x));
   }
 };
 

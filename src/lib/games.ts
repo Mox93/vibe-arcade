@@ -1,6 +1,6 @@
 /** Catalog shown on the game listing page. Add a game here to list it. */
 export interface GameInfo {
-  id: "bingo" | "duel" | "battleship";
+  id: "bingo" | "duel" | "battleship" | "quoridor";
   title: string;
   emoji: string;
   tagline: string;
@@ -44,5 +44,16 @@ export const GAMES: GameInfo[] = [
     duration: "~15 min",
     from: "#4f7cff",
     to: "#14c9b8",
+  },
+  {
+    id: "quoridor",
+    title: "Quoridor",
+    emoji: "🧱",
+    tagline:
+      "Race your pawn to the far side, and drop walls to slow your opponent down.",
+    players: "2 players",
+    duration: "~15 min",
+    from: "#ff9f1c",
+    to: "#ff4fa3",
   },
 ];

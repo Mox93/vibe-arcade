@@ -1,6 +1,6 @@
 # Game Arcade
 
-Candy Bingo + Color Code Duel + Battleship in one project, with a game listing page at `/`.
+Candy Bingo + Color Code Duel + Battleship + Quoridor in one project, with a game listing page at `/`.
 
 ```
 bun install
@@ -18,7 +18,7 @@ bun test             # game logic tests
 - `src/lib/games.ts` – catalog that drives the listing page
 - `src/components/` – shared UI (NameForm, GameHome, GameJoin, InviteLobby, …)
 - `src/games/<game>/` – game-specific UI
-- `src/routes/` – `/`, `/bingo/*`, `/duel/*`, `/battleship/*`
+- `src/routes/` – `/`, `/bingo/*`, `/duel/*`, `/battleship/*`, `/quoridor/*`
 
 ## Adding a game
 

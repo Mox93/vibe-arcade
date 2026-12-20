@@ -15,7 +15,7 @@ export interface GameServer<R = any, V = unknown> {
   /** Called when a player's socket closes; the seat is kept for reconnects. */
   leave(room: R, playerId: string): void;
   /** Apply a client message. Throw GameError to report a problem to the sender. */
-  handle(room: R, playerId: string, msg: any): { extra?: object } | void;
+  handle(room: R, playerId: string, msg: any): { extra?: object | object[] } | void;
   /** Per-player sanitized view (hide secrets/opponent data here). */
   view(room: R, playerId: string): V;
 }

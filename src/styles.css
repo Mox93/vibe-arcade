@@ -36,7 +36,8 @@ body {
 }
 .theme-bingo,
 .theme-duel,
-.theme-battleship {
+.theme-battleship,
+.theme-quoridor {
   --accent: #ff4fa3;
   --accent-2: #14c9b8;
   --title: #ff4fa3;
