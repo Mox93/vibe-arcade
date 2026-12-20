@@ -5,7 +5,12 @@ import type { DuelView } from "./client";
 
 /** Segmented tabs (You / opponent) over each player's guesses, newest first. */
 export function History({
-  players, me, canCopy, drag, onCopy, onPickColor,
+  players,
+  me,
+  canCopy,
+  drag,
+  onCopy,
+  onPickColor,
 }: {
   players: DuelView["players"];
   me: number;
@@ -25,7 +30,7 @@ export function History({
 
   return (
     <section className="space-y-3">
-      <div role="tablist" className="flex rounded-2xl bg-fg/10 p-1">
+      <div role="tablist" className="bg-fg/10 flex rounded-2xl p-1">
         {order.map((pi, t) => {
           const active = tab === t;
           return (
@@ -40,7 +45,11 @@ export function History({
             >
               {t === 0 ? "You" : players[pi].nickname}
               {t === 1 && tab === 0 && oppCount > seen && (
-                <span role="img" aria-label="new guess" className="ml-1.5 inline-block size-2.5 rounded-full bg-candy-yellow" />
+                <span
+                  role="img"
+                  aria-label="new guess"
+                  className="bg-candy-yellow ml-1.5 inline-block size-2.5 rounded-full"
+                />
               )}
             </button>
           );
@@ -50,23 +59,33 @@ export function History({
         const gs = players[pi].guesses;
         return (
           <ul key={pi} role="tabpanel" hidden={tab !== t} className="space-y-2">
-            {gs.length === 0 && <li className="text-center font-bold opacity-70">No guesses yet</li>}
-            {gs.map((_, k) => gs.length - 1 - k).map((k) => (
-              <GuessRow
-                key={k}
-                index={k + 1}
-                {...gs[k]}
-                canCopy={canCopy}
-                drag={drag}
-                animate={k >= initial.current[t]}
-                onCopy={() => onCopy?.(gs[k].guess)}
-                onPickColor={onPickColor}
-              />
-            ))}
+            {gs.length === 0 && (
+              <li className="text-center font-bold opacity-70">
+                No guesses yet
+              </li>
+            )}
+            {gs
+              .map((_, k) => gs.length - 1 - k)
+              .map((k) => (
+                <GuessRow
+                  key={k}
+                  index={k + 1}
+                  {...gs[k]}
+                  canCopy={canCopy}
+                  drag={drag}
+                  animate={k >= initial.current[t]}
+                  onCopy={() => onCopy?.(gs[k].guess)}
+                  onPickColor={onPickColor}
+                />
+              ))}
           </ul>
         );
       })}
-      {canCopy && <p className="text-center text-sm font-bold opacity-70">Tap a row to copy it into your slots</p>}
+      {canCopy && (
+        <p className="text-center text-sm font-bold opacity-70">
+          Tap a row to copy it into your slots
+        </p>
+      )}
     </section>
   );
 }

@@ -42,7 +42,7 @@ export function GameHome<V>({
         <br />
         {game.title}
       </h1>
-      <div className="space-y-4 rounded-3xl bg-card/25 p-4">
+      <div className="bg-card/25 space-y-4 rounded-3xl p-4">
         {extra}
         <NameForm cta="Create room" onSubmit={create} error={error} />
         <p className="text-center text-sm font-bold opacity-70">

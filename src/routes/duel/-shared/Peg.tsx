@@ -47,7 +47,7 @@ export function Peg({
     <motion.span
       key={n}
       {...(entrance || {})}
-      className={`peg-face absolute inset-0 flex flex-col items-center justify-center rounded-full font-extrabold leading-none shadow-[0_4px_0_rgba(43,27,77,.3)] ${def.glyph}`}
+      className={`peg-face absolute inset-0 flex flex-col items-center justify-center rounded-full leading-none font-extrabold shadow-[0_4px_0_rgba(43,27,77,.3)] ${def.glyph}`}
       style={{ background: `var(--color-peg-${n})` }}
     >
       <span className={s.text}>{n}</span>

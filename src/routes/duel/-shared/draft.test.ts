@@ -1,5 +1,16 @@
 import { expect, test } from "bun:test";
-import { clear, clearSlot, emptyDraft, isFull, load, put, randomize, select, setSlot, tapSlot } from "./draft";
+import {
+  clear,
+  clearSlot,
+  emptyDraft,
+  isFull,
+  load,
+  put,
+  randomize,
+  select,
+  setSlot,
+  tapSlot,
+} from "./draft";
 
 test("put fills the selected slot and advances to the next empty one", () => {
   let d = emptyDraft(4);
@@ -43,7 +54,9 @@ test("randomize stays within 1..N+1 and fills every slot", () => {
     for (let t = 0; t < 200; t++) {
       const d = randomize(n);
       expect(d.slots).toHaveLength(n);
-      expect(d.slots.every((c) => Number.isInteger(c) && c! >= 1 && c! <= n + 1)).toBe(true);
+      expect(
+        d.slots.every((c) => Number.isInteger(c) && c! >= 1 && c! <= n + 1),
+      ).toBe(true);
     }
   }
   expect(randomize(4, () => 0.999999).slots).toEqual([5, 5, 5, 5]);

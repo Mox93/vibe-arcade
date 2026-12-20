@@ -9,5 +9,12 @@ export const Route = createFileRoute("/duel/")({ component: Home });
 
 function Home() {
   const [slots, setSlots] = useState<4 | 5>(4);
-  return <GameHome game={GAMES[1]} client={duelClient} extra={<SizePicker value={slots} onChange={setSlots} />} createOptions={{ slots }} />;
+  return (
+    <GameHome
+      game={GAMES[1]}
+      client={duelClient}
+      extra={<SizePicker value={slots} onChange={setSlots} />}
+      createOptions={{ slots }}
+    />
+  );
 }

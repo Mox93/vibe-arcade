@@ -1,5 +1,11 @@
 import { useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type DragEvent,
+  type KeyboardEvent,
+} from "react";
 import { flipIn, place } from "~/lib/motion";
 import { Peg } from "./Peg";
 
@@ -7,7 +13,13 @@ const over = "outline-4 outline-dashed outline-candy-yellow";
 
 /** The N code slots. Roving tab order; arrows move, taps select/clear, pegs can be dropped on (fine pointers). */
 export function SlotRow({
-  slots, sel, flipKey, fine, onSelect, onMove, onDropPeg,
+  slots,
+  sel,
+  flipKey,
+  fine,
+  onSelect,
+  onMove,
+  onDropPeg,
 }: {
   slots: (number | null)[];
   sel: number;
@@ -32,7 +44,9 @@ export function SlotRow({
     e.preventDefault();
     const j = (sel + (e.key === "ArrowRight" ? 1 : -1) + n) % n;
     onMove(j);
-    requestAnimationFrame(() => root.current?.querySelectorAll<HTMLButtonElement>("button")[j]?.focus());
+    requestAnimationFrame(() =>
+      root.current?.querySelectorAll<HTMLButtonElement>("button")[j]?.focus(),
+    );
   };
   const drop = (e: DragEvent, i: number) => {
     setHot(-1);

@@ -18,7 +18,10 @@ function Chip({ p, i, me }: { p: PlayerView; i: number; me: number }) {
   const color = PLAYER_COLORS[i];
   const g = p.guesses.length;
   return (
-    <div className={`min-w-0 font-extrabold ${i === 1 ? "text-right" : ""}`} style={{ color }}>
+    <div
+      className={`min-w-0 font-extrabold ${i === 1 ? "text-right" : ""}`}
+      style={{ color }}
+    >
       <div className="truncate text-lg">
         {p.nickname}
         {i === me ? " (you)" : ""}
@@ -27,8 +30,11 @@ function Chip({ p, i, me }: { p: PlayerView; i: number; me: number }) {
       <div className="text-sm">
         {g} {g === 1 ? "guess" : "guesses"}
       </div>
-      <div className="mt-1 h-2 rounded-full bg-fg/10">
-        <div className="h-2 rounded-full transition-all" style={{ width: `${Math.min(100, g * 10)}%`, background: color }} />
+      <div className="bg-fg/10 mt-1 h-2 rounded-full">
+        <div
+          className="h-2 rounded-full transition-all"
+          style={{ width: `${Math.min(100, g * 10)}%`, background: color }}
+        />
       </div>
     </div>
   );
@@ -46,7 +52,8 @@ export function Play({ st }: { st: DuelView }) {
   const full = isFull(draft);
   const myLast = pl[me].guesses.at(-1);
   const oppLast = opp.guesses.at(-1);
-  const fresh = st.round === 1 && pl[0].guesses.length + pl[1].guesses.length === 0;
+  const fresh =
+    st.round === 1 && pl[0].guesses.length + pl[1].guesses.length === 0;
 
   const submit = () => {
     if (!mine) return;
@@ -60,17 +67,31 @@ export function Play({ st }: { st: DuelView }) {
     <>
       <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-3">
         <Chip p={pl[0]} i={0} me={me} />
-        <div className="pt-1 text-center text-lg font-extrabold">Round {st.round}</div>
+        <div className="pt-1 text-center text-lg font-extrabold">
+          Round {st.round}
+        </div>
         <Chip p={pl[1]} i={1} me={me} />
       </div>
-      <TurnStatus me={me} turn={st.turn} names={pl.map((p) => p.nickname)} equalizer={equalizer} />
+      <TurnStatus
+        me={me}
+        turn={st.turn}
+        names={pl.map((p) => p.nickname)}
+        equalizer={equalizer}
+      />
       {oppLast && (
         <p className="sr-only" aria-live="polite">
-          {opp.nickname} guessed: {oppLast.exact} exact, {oppLast.misplaced} misplaced
+          {opp.nickname} guessed: {oppLast.exact} exact, {oppLast.misplaced}{" "}
+          misplaced
         </p>
       )}
-      {fresh && <CoinFlip firstName={pl[st.first].nickname} firstIndex={st.first} />}
-      <LastResult last={myLast} count={pl[me].guesses.length} total={st.slots} />
+      {fresh && (
+        <CoinFlip firstName={pl[st.first].nickname} firstIndex={st.first} />
+      )}
+      <LastResult
+        last={myLast}
+        count={pl[me].guesses.length}
+        total={st.slots}
+      />
       <Builder
         draft={draft}
         flip={flip}
@@ -82,10 +103,18 @@ export function Play({ st }: { st: DuelView }) {
         shakeControls={controls}
         actions={
           <>
-            <button className="btn flex-1 !px-2 bg-neutral-btn" disabled={isEmpty(draft)} onClick={() => dispatch({ type: "clear" })}>
+            <button
+              className="btn bg-neutral-btn flex-1 !px-2"
+              disabled={isEmpty(draft)}
+              onClick={() => dispatch({ type: "clear" })}
+            >
               Clear
             </button>
-            <button className="btn flex-1 !px-2 bg-candy-pink aria-disabled:opacity-50" aria-disabled={!full} onClick={submit}>
+            <button
+              className="btn bg-candy-pink flex-1 !px-2 aria-disabled:opacity-50"
+              aria-disabled={!full}
+              onClick={submit}
+            >
               Submit guess
             </button>
           </>

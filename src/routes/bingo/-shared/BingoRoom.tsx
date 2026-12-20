@@ -94,7 +94,7 @@ function Setup({
       />
       <div className="flex gap-2">
         <button
-          className="btn flex-1 !px-2 bg-candy-yellow !text-candy-ink"
+          className="btn bg-candy-yellow !text-candy-ink flex-1 !px-2"
           disabled={me.ready}
           onClick={() => {
             setShuffleKey((k) => k + 1);
@@ -104,14 +104,14 @@ function Setup({
           Randomize
         </button>
         <button
-          className="btn flex-1 !px-2 bg-neutral-btn"
+          className="btn bg-neutral-btn flex-1 !px-2"
           disabled={me.ready || cells.every((c) => c == null)}
           onClick={() => setCells(Array(25).fill(null))}
         >
           Clear
         </button>
         <button
-          className="btn flex-1 !px-2 bg-candy-pink"
+          className="btn bg-candy-pink flex-1 !px-2"
           disabled={!full || me.ready}
           onClick={() => send({ type: "board:ready" })}
         >
@@ -197,7 +197,7 @@ function Play({
           >
             {p.name}
             {k === 0 ? " (you)" : ""}: {p.lines}/5
-            <div className="mt-1 h-2 w-28 rounded-full bg-fg/10">
+            <div className="bg-fg/10 mt-1 h-2 w-28 rounded-full">
               <div
                 className="h-2 rounded-full transition-all"
                 style={{
@@ -243,7 +243,7 @@ function Play({
               animate={{ y: 0, scale: 1, opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ type: "spring", bounce: 0.6 }}
-              className="grid h-14 w-14 place-items-center rounded-full bg-candy-yellow text-2xl font-extrabold text-candy-ink shadow-[0_4px_0_rgba(43,27,77,.3)]"
+              className="bg-candy-yellow text-candy-ink grid h-14 w-14 place-items-center rounded-full text-2xl font-extrabold shadow-[0_4px_0_rgba(43,27,77,.3)]"
             >
               {last}
             </motion.div>
@@ -272,7 +272,7 @@ function Play({
             highlight={win(opp)}
           />
           <button
-            className="btn w-full bg-candy-teal"
+            className="btn bg-candy-teal w-full"
             disabled={me.rematch}
             onClick={() => send({ type: "game:rematch" })}
           >

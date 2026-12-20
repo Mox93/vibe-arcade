@@ -1,15 +1,42 @@
 import { expect, test } from "bun:test";
 import {
-  blocked, getLegalMoves, hasPathToGoal, isValidWallPlacement, join, makeWall, movePawn, newRoom, placeWall,
-  requestRematch, view, wallError, type Position, type Room, type WallOrientation,
+  blocked,
+  getLegalMoves,
+  hasPathToGoal,
+  isValidWallPlacement,
+  join,
+  makeWall,
+  movePawn,
+  newRoom,
+  placeWall,
+  requestRematch,
+  view,
+  wallError,
+  type Position,
+  type Room,
+  type WallOrientation,
 } from "./game";
 
-const mk = (): Room => { const r = newRoom("T"); join(r, "A"); join(r, "B"); r.turn = 0; return r; };
+const mk = (): Room => {
+  const r = newRoom("T");
+  join(r, "A");
+  join(r, "B");
+  r.turn = 0;
+  return r;
+};
 const key = (p: Position) => `${p.x},${p.y}`;
 const moves = (r: Room, i: number) => getLegalMoves(r, i).map(key).sort();
-const W = (o: WallOrientation, x: number, y: number) => ({ orientation: o, x, y });
-const put = (r: Room, o: WallOrientation, x: number, y: number) => r.walls.push(makeWall(o, x, y));
-const at = (r: Room, a: Position, b: Position) => { r.players[0].position = a; r.players[1].position = b; };
+const W = (o: WallOrientation, x: number, y: number) => ({
+  orientation: o,
+  x,
+  y,
+});
+const put = (r: Room, o: WallOrientation, x: number, y: number) =>
+  r.walls.push(makeWall(o, x, y));
+const at = (r: Room, a: Position, b: Position) => {
+  r.players[0].position = a;
+  r.players[1].position = b;
+};
 /** Run `fn`, expect it to throw, and check the room did not change. */
 function rejects(r: Room, fn: () => void, msg?: string) {
   const before = JSON.stringify(r);
@@ -49,12 +76,26 @@ test("vertical walls block the two edges they cover", () => {
 
 test("walls must fit on the board and have a valid shape", () => {
   const r = mk();
-  for (const [x, y] of [[8, 0], [0, 8], [-1, 0], [0, -1], [1.5, 1]]) {
+  for (const [x, y] of [
+    [8, 0],
+    [0, 8],
+    [-1, 0],
+    [0, -1],
+    [1.5, 1],
+  ]) {
     rejects(r, () => placeWall(r, 0, W("horizontal", x, y)), "fit");
     rejects(r, () => placeWall(r, 0, W("vertical", x, y)), "fit");
   }
-  rejects(r, () => placeWall(r, 0, { x: "1", y: 1, orientation: "horizontal" }), "fit");
-  rejects(r, () => placeWall(r, 0, W("diagonal" as WallOrientation, 1, 1)), "orientation");
+  rejects(
+    r,
+    () => placeWall(r, 0, { x: "1", y: 1, orientation: "horizontal" }),
+    "fit",
+  );
+  rejects(
+    r,
+    () => placeWall(r, 0, W("diagonal" as WallOrientation, 1, 1)),
+    "orientation",
+  );
   rejects(r, () => placeWall(r, 0, null), "orientation");
   placeWall(r, 0, W("horizontal", 7, 7)); // the far corner is fine
 });
@@ -102,7 +143,14 @@ test("walls block movement", () => {
 
 test("invalid or illegal destinations are rejected", () => {
   const r = mk();
-  for (const d of [{ x: 4, y: -1 }, { x: 9, y: 0 }, { x: 4.5, y: 1 }, { x: "4", y: 1 }, null, undefined])
+  for (const d of [
+    { x: 4, y: -1 },
+    { x: 9, y: 0 },
+    { x: 4.5, y: 1 },
+    { x: "4", y: 1 },
+    null,
+    undefined,
+  ])
     rejects(r, () => movePawn(r, 0, d), "Invalid destination");
   rejects(r, () => movePawn(r, 0, { x: 4, y: 0 }), "Illegal"); // stay put
   rejects(r, () => movePawn(r, 0, { x: 4, y: 2 }), "Illegal"); // two steps
@@ -238,7 +286,8 @@ test("turns alternate and out-of-turn actions are rejected", () => {
 });
 
 test("actions are rejected before the game starts and while someone is offline", () => {
-  const lobby = newRoom("L"); join(lobby, "A");
+  const lobby = newRoom("L");
+  join(lobby, "A");
   expect(() => movePawn(lobby, 0, { x: 4, y: 1 })).toThrow("not in progress");
   const r = mk();
   r.players[1].connected = false;
@@ -286,7 +335,10 @@ test("rematch needs both players, then resets everything", () => {
   expect(r.walls).toEqual([]);
   expect(r.winner).toBeUndefined();
   expect(r.turnNumber).toBe(0);
-  expect(r.players.map((p) => p.position)).toEqual([{ x: 4, y: 0 }, { x: 4, y: 8 }]);
+  expect(r.players.map((p) => p.position)).toEqual([
+    { x: 4, y: 0 },
+    { x: 4, y: 8 },
+  ]);
   expect(r.players.map((p) => p.wallsRemaining)).toEqual([10, 10]);
   expect(r.players.every((p) => !p.rematch)).toBe(true);
   expect(r.players.map((p) => p.nickname)).toEqual(["A", "B"]);
@@ -298,7 +350,8 @@ test("both players see the same public board; reconnecting restores it", () => {
   const r = mk();
   const a = r.players[0];
   placeWall(r, 0, W("vertical", 2, 2));
-  const v0 = view(r, 0), v1 = view(r, 1);
+  const v0 = view(r, 0),
+    v1 = view(r, 1);
   expect(v0.you).toBe(0);
   expect(v1.you).toBe(1);
   expect({ ...v0, you: 0 }).toEqual({ ...v1, you: 0 });

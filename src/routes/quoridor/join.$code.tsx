@@ -3,7 +3,9 @@ import { GameJoin } from "~/components/GameJoin";
 import { quoridorClient } from "./-shared/client";
 import { GAMES } from "~/lib/games";
 
-export const Route = createFileRoute("/quoridor/join/$code")({ component: Join });
+export const Route = createFileRoute("/quoridor/join/$code")({
+  component: Join,
+});
 
 function Join() {
   const { code } = Route.useParams();

@@ -14,7 +14,8 @@ export function Setup({ st }: { st: DuelView }) {
   const opp = st.players[1 - st.you];
   const { draft, flip, dispatch } = useDraft(st.slots);
   const full = isFull(draft);
-  const lock = () => full && send({ type: "secret:submit", secret: draft.slots });
+  const lock = () =>
+    full && send({ type: "secret:submit", secret: draft.slots });
   const oppLine = (
     <p className="text-center font-bold opacity-70">
       {opp.nickname}: {opp.ready ? "ready!" : "building…"}
@@ -24,8 +25,13 @@ export function Setup({ st }: { st: DuelView }) {
   if (me.ready)
     return (
       <>
-        <motion.div {...bob(reduce)} className="space-y-3 rounded-2xl border-4 border-fg/15 bg-card p-4 text-center">
-          <p className="text-lg font-extrabold">Code locked in! Waiting for {opp.nickname}…</p>
+        <motion.div
+          {...bob(reduce)}
+          className="border-fg/15 bg-card space-y-3 rounded-2xl border-4 p-4 text-center"
+        >
+          <p className="text-lg font-extrabold">
+            Code locked in! Waiting for {opp.nickname}…
+          </p>
           <div className="flex justify-center gap-2">
             {(me.secret ?? []).map((c, i) => (
               <Peg key={i} n={c} size="sm" />
@@ -38,7 +44,9 @@ export function Setup({ st }: { st: DuelView }) {
 
   return (
     <>
-      <p className="text-center text-lg font-bold">Tap a slot, then pick a candy to build your secret code</p>
+      <p className="text-center text-lg font-bold">
+        Tap a slot, then pick a candy to build your secret code
+      </p>
       <Builder
         draft={draft}
         flip={flip}
@@ -48,13 +56,24 @@ export function Setup({ st }: { st: DuelView }) {
         onEnter={lock}
         actions={
           <>
-            <button className="btn flex-1 !px-2 bg-candy-yellow !text-candy-ink" onClick={() => dispatch({ type: "random" })}>
+            <button
+              className="btn bg-candy-yellow !text-candy-ink flex-1 !px-2"
+              onClick={() => dispatch({ type: "random" })}
+            >
               Randomize
             </button>
-            <button className="btn flex-1 !px-2 bg-neutral-btn" disabled={isEmpty(draft)} onClick={() => dispatch({ type: "clear" })}>
+            <button
+              className="btn bg-neutral-btn flex-1 !px-2"
+              disabled={isEmpty(draft)}
+              onClick={() => dispatch({ type: "clear" })}
+            >
               Clear
             </button>
-            <button className="btn flex-1 !px-2 bg-candy-pink" disabled={!full} onClick={lock}>
+            <button
+              className="btn bg-candy-pink flex-1 !px-2"
+              disabled={!full}
+              onClick={lock}
+            >
               Ready
             </button>
           </>

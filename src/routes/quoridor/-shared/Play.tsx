@@ -2,7 +2,11 @@ import confetti from "canvas-confetti";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import {
-  WALLS_PER_PLAYER, getLegalMoves, makeWall, wallError, type WallOrientation,
+  WALLS_PER_PLAYER,
+  getLegalMoves,
+  makeWall,
+  wallError,
+  type WallOrientation,
 } from "$/games/quoridor/game";
 import { bob, pulse } from "~/lib/motion";
 import { Board, PLAYER_COLORS } from "./Board";
@@ -31,7 +35,8 @@ export function Play({ st }: { st: QuoridorView }) {
   const canWall = mp.wallsRemaining > 0;
   const wallMode = mode === "wall" && myTurn && canWall;
   const moves = myTurn && mode === "move" ? getLegalMoves(st, me) : [];
-  const wall = anchor && wallMode ? makeWall(orientation, anchor.x, anchor.y) : null;
+  const wall =
+    anchor && wallMode ? makeWall(orientation, anchor.x, anchor.y) : null;
   const err = wall ? wallError(st, me, wall) : null;
 
   // Once per game end (keyed on primitives so rematch clicks / reconnects don't refire it).
@@ -41,7 +46,14 @@ export function Play({ st }: { st: QuoridorView }) {
     const won = st.winner === me;
     playQuoridorSound(won ? "win" : "lose");
     if (won)
-      confetti({ particleCount: 160, spread: 90, origin: { y: 0.6 }, shapes: ["star"], colors: CONFETTI, disableForReducedMotion: true });
+      confetti({
+        particleCount: 160,
+        spread: 90,
+        origin: { y: 0.6 },
+        shapes: ["star"],
+        colors: CONFETTI,
+        disableForReducedMotion: true,
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
@@ -59,18 +71,35 @@ export function Play({ st }: { st: QuoridorView }) {
     <>
       <div className="grid grid-cols-2 items-start gap-3">
         {st.players.map((p, i) => (
-          <div key={i} className={`min-w-0 font-extrabold ${i === 1 ? "text-right" : ""}`} style={{ color: PLAYER_COLORS[i] }}>
+          <div
+            key={i}
+            className={`min-w-0 font-extrabold ${i === 1 ? "text-right" : ""}`}
+            style={{ color: PLAYER_COLORS[i] }}
+          >
             <div className="truncate text-lg">
               {p.nickname}
               {i === me ? " (you)" : ""}
               {!p.connected && " · offline"}
             </div>
             <div className="text-sm">
-              {p.wallsRemaining} {p.wallsRemaining === 1 ? "wall" : "walls"} left
+              {p.wallsRemaining} {p.wallsRemaining === 1 ? "wall" : "walls"}{" "}
+              left
             </div>
-            <div aria-hidden className={`mt-1 flex gap-0.5 ${i === 1 ? "justify-end" : ""}`}>
+            <div
+              aria-hidden
+              className={`mt-1 flex gap-0.5 ${i === 1 ? "justify-end" : ""}`}
+            >
               {Array.from({ length: WALLS_PER_PLAYER }, (_, k) => (
-                <span key={k} className="h-2 w-1.5 rounded-sm" style={{ background: k < p.wallsRemaining ? PLAYER_COLORS[i] : "color-mix(in srgb, currentColor 15%, transparent)" }} />
+                <span
+                  key={k}
+                  className="h-2 w-1.5 rounded-sm"
+                  style={{
+                    background:
+                      k < p.wallsRemaining
+                        ? PLAYER_COLORS[i]
+                        : "color-mix(in srgb, currentColor 15%, transparent)",
+                  }}
+                />
               ))}
             </div>
           </div>
@@ -81,14 +110,23 @@ export function Play({ st }: { st: QuoridorView }) {
         <motion.p
           initial={reduce ? false : { scale: 0 }}
           animate={reduce ? {} : { scale: 1, y: [0, -12, 0] }}
-          transition={{ scale: { type: "spring" }, y: { repeat: Infinity, duration: 1 } }}
+          transition={{
+            scale: { type: "spring" },
+            y: { repeat: Infinity, duration: 1 },
+          }}
           className="text-center text-4xl font-extrabold"
         >
-          {st.winner === me ? "You win! 🏆" : `${st.players[st.winner ?? 0].nickname} wins!`}
+          {st.winner === me
+            ? "You win! 🏆"
+            : `${st.players[st.winner ?? 0].nickname} wins!`}
         </motion.p>
       ) : (
         <div aria-live="polite" className="text-center">
-          <motion.p key={`${st.turn}-${paused}`} {...pulse(reduce, myTurn)} className="text-xl font-extrabold">
+          <motion.p
+            key={`${st.turn}-${paused}`}
+            {...pulse(reduce, myTurn)}
+            className="text-xl font-extrabold"
+          >
             {status}
           </motion.p>
         </div>
@@ -109,8 +147,14 @@ export function Play({ st }: { st: QuoridorView }) {
       />
 
       {!finished && (
-        <div className={`space-y-3 transition-opacity ${myTurn ? "" : "opacity-60"}`}>
-          <div role="radiogroup" aria-label="Action" className="flex rounded-2xl bg-fg/10 p-1">
+        <div
+          className={`space-y-3 transition-opacity ${myTurn ? "" : "opacity-60"}`}
+        >
+          <div
+            role="radiogroup"
+            aria-label="Action"
+            className="bg-fg/10 flex rounded-2xl p-1"
+          >
             {(["move", "wall"] as const).map((m) => (
               <button
                 key={m}
@@ -127,23 +171,37 @@ export function Play({ st }: { st: QuoridorView }) {
           </div>
           {wallMode && (
             <>
-              <p className="min-h-6 text-center text-sm font-bold" role="status">
-                {!anchor ? "Tap a dot on the board to preview a wall" : (err ?? "Looks good!")}
+              <p
+                className="min-h-6 text-center text-sm font-bold"
+                role="status"
+              >
+                {!anchor
+                  ? "Tap a dot on the board to preview a wall"
+                  : (err ?? "Looks good!")}
               </p>
               <div className="flex gap-2">
                 <button
-                  className="btn flex-1 !px-2 bg-neutral-btn"
-                  onClick={() => setOrientation((o) => (o === "horizontal" ? "vertical" : "horizontal"))}
+                  className="btn bg-neutral-btn flex-1 !px-2"
+                  onClick={() =>
+                    setOrientation((o) =>
+                      o === "horizontal" ? "vertical" : "horizontal",
+                    )
+                  }
                 >
                   Rotate ({orientation === "horizontal" ? "━" : "┃"})
                 </button>
                 <button
-                  className="btn flex-1 !px-2 bg-candy-pink"
+                  className="btn bg-candy-pink flex-1 !px-2"
                   disabled={!wall || !!err}
                   onClick={() => {
                     if (!wall || err) return;
                     playQuoridorSound("submit");
-                    send({ type: "wall:place", x: wall.x, y: wall.y, orientation: wall.orientation });
+                    send({
+                      type: "wall:place",
+                      x: wall.x,
+                      y: wall.y,
+                      orientation: wall.orientation,
+                    });
                   }}
                 >
                   Place wall
@@ -157,17 +215,27 @@ export function Play({ st }: { st: QuoridorView }) {
       {finished &&
         (mp.rematch ? (
           <div className="space-y-3">
-            <motion.p {...bob(reduce)} className="text-center text-lg font-extrabold">
+            <motion.p
+              {...bob(reduce)}
+              className="text-center text-lg font-extrabold"
+            >
               Waiting for {op.nickname}…
             </motion.p>
-            <button className="btn w-full bg-candy-teal" disabled>
+            <button className="btn bg-candy-teal w-full" disabled>
               Rematch
             </button>
           </div>
         ) : (
           <div className="space-y-3">
-            {op.rematch && <p className="text-center text-lg font-extrabold">{op.nickname} wants a rematch!</p>}
-            <button className="btn w-full bg-candy-teal" onClick={() => send({ type: "game:rematch" })}>
+            {op.rematch && (
+              <p className="text-center text-lg font-extrabold">
+                {op.nickname} wants a rematch!
+              </p>
+            )}
+            <button
+              className="btn bg-candy-teal w-full"
+              onClick={() => send({ type: "game:rematch" })}
+            >
               {op.rematch ? "Accept rematch" : "Rematch"}
             </button>
           </div>

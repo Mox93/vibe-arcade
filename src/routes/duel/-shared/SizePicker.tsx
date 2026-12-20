@@ -22,7 +22,7 @@ export function SizePicker({
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.slots)}
-            className={`min-h-11 flex-1 rounded-2xl border-4 bg-card p-3 text-center font-extrabold text-fg disabled:opacity-50 ${on ? "border-candy-pink ring-4 ring-candy-yellow" : "border-fg/15"}`}
+            className={`bg-card text-fg min-h-11 flex-1 rounded-2xl border-4 p-3 text-center font-extrabold disabled:opacity-50 ${on ? "border-candy-pink ring-candy-yellow ring-4" : "border-fg/15"}`}
           >
             <span className="block text-xl">{o.slots} slots</span>
             <span className="block text-sm opacity-70">{o.colors} colors</span>

@@ -9,7 +9,15 @@ import { useFinePointer } from "./useFinePointer";
 
 /** The white card with slots, palette and an action row. Shared by Setup and Play. */
 export function Builder({
-  draft, flip, dispatch, colors, full, onEnter, inactive, shakeControls, actions,
+  draft,
+  flip,
+  dispatch,
+  colors,
+  full,
+  onEnter,
+  inactive,
+  shakeControls,
+  actions,
 }: {
   draft: Draft;
   flip: number;
@@ -37,9 +45,15 @@ export function Builder({
       onKeyDown={builderKeys({ colors, dispatch, full, onEnter })}
       onDragOver={fine ? (e) => e.preventDefault() : undefined}
       onDragEnter={fine ? () => setOver(true) : undefined}
-      onDragLeave={fine ? (e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(false) : undefined}
+      onDragLeave={
+        fine
+          ? (e) =>
+              !e.currentTarget.contains(e.relatedTarget as Node) &&
+              setOver(false)
+          : undefined
+      }
       onDrop={fine ? dropGuess : undefined}
-      className={`space-y-3 rounded-2xl border-4 bg-card p-3 transition-opacity ${inactive ? "opacity-60" : ""} ${over ? "border-transparent outline-4 outline-dashed outline-candy-yellow" : "border-fg/15"}`}
+      className={`bg-card space-y-3 rounded-2xl border-4 p-3 transition-opacity ${inactive ? "opacity-60" : ""} ${over ? "outline-candy-yellow border-transparent outline-4 outline-dashed" : "border-fg/15"}`}
     >
       <motion.div animate={shakeControls}>
         <SlotRow
@@ -52,7 +66,11 @@ export function Builder({
           onDropPeg={(i, color) => dispatch({ type: "set", i, color })}
         />
       </motion.div>
-      <Palette colors={colors} fine={fine} onPick={(color) => dispatch({ type: "put", color })} />
+      <Palette
+        colors={colors}
+        fine={fine}
+        onPick={(color) => dispatch({ type: "put", color })}
+      />
       <div className="flex gap-2" data-actions>
         {actions}
       </div>

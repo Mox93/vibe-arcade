@@ -73,7 +73,7 @@ body {
     pointer-events: none;
   }
   .btn {
-    @apply rounded-2xl px-5 py-3 font-extrabold text-white shadow-[0_5px_0_rgba(43,27,77,.35)] active:translate-y-1 active:shadow-none transition-transform disabled:opacity-50;
+    @apply rounded-2xl px-5 py-3 font-extrabold text-white shadow-[0_5px_0_rgba(43,27,77,.35)] transition-transform active:translate-y-1 active:shadow-none disabled:opacity-50;
     background: var(--accent);
   }
 }

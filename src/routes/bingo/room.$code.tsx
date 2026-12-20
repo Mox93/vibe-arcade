@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BingoRoom } from "./-shared/BingoRoom";
 
-export const Route = createFileRoute("/bingo/room/$code")({ component: () => <BingoRoom code={Route.useParams().code} /> });
+export const Route = createFileRoute("/bingo/room/$code")({
+  component: () => <BingoRoom code={Route.useParams().code} />,
+});

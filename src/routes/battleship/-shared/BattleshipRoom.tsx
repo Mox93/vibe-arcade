@@ -10,7 +10,11 @@ import { battleshipSounds } from "./sounds";
 
 /** Thin container, like DuelRoom: picks the screen for the current phase. */
 export function BattleshipRoom({ code }: { code: string }) {
-  const { state: st, error } = useRoomSession(battleshipClient, "battleship", code);
+  const { state: st, error } = useRoomSession(
+    battleshipClient,
+    "battleship",
+    code,
+  );
   useStartSound(battleshipSounds, st?.phase === "battle");
 
   if (!st) return <Connecting error={error} />;

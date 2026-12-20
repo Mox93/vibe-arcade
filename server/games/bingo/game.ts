@@ -1,8 +1,23 @@
 import { GameError } from "../../core";
 
 export type Phase = "lobby" | "setup" | "playing" | "finished";
-export interface Player { id: string; name: string; token: string; board: number[] | null; ready: boolean; connected: boolean; rematch?: boolean }
-export interface Room { code: string; phase: Phase; players: Player[]; calledNumbers: number[]; turnPlayerId: string | null; winnerId: string | "draw" | null }
+export interface Player {
+  id: string;
+  name: string;
+  token: string;
+  board: number[] | null;
+  ready: boolean;
+  connected: boolean;
+  rematch?: boolean;
+}
+export interface Room {
+  code: string;
+  phase: Phase;
+  players: Player[];
+  calledNumbers: number[];
+  turnPlayerId: string | null;
+  winnerId: string | "draw" | null;
+}
 
 export { GameError };
 const rid = () => crypto.randomUUID();
@@ -19,21 +34,43 @@ export const completedLines = (board: number[], called: Set<number>) =>
   LINES.filter((l) => l.every((i) => called.has(board[i])));
 
 export function isPermutation(b: unknown): b is number[] {
-  return Array.isArray(b) && b.length === 25 && new Set(b).size === 25 &&
-    b.every((n) => Number.isInteger(n) && n >= 1 && n <= 25);
+  return (
+    Array.isArray(b) &&
+    b.length === 25 &&
+    new Set(b).size === 25 &&
+    b.every((n) => Number.isInteger(n) && n >= 1 && n <= 25)
+  );
 }
 
-export const newRoom = (code: string): Room =>
-  ({ code, phase: "lobby", players: [], calledNumbers: [], turnPlayerId: null, winnerId: null });
+export const newRoom = (code: string): Room => ({
+  code,
+  phase: "lobby",
+  players: [],
+  calledNumbers: [],
+  turnPlayerId: null,
+  winnerId: null,
+});
 
 /** Join as a new player, or reclaim a seat when `token` matches an existing player. */
 export function join(room: Room, name: string, token?: string): Player {
-  const existing = token ? room.players.find((p) => p.token === token) : undefined;
-  if (existing) { existing.connected = true; return existing; }
+  const existing = token
+    ? room.players.find((p) => p.token === token)
+    : undefined;
+  if (existing) {
+    existing.connected = true;
+    return existing;
+  }
   if (room.players.length >= 2) throw new GameError("Room full");
   const nick = name.trim().slice(0, 16);
   if (!nick) throw new GameError("Nickname required");
-  const p: Player = { id: rid(), name: nick, token: rid(), board: null, ready: false, connected: true };
+  const p: Player = {
+    id: rid(),
+    name: nick,
+    token: rid(),
+    board: null,
+    ready: false,
+    connected: true,
+  };
   room.players.push(p);
   if (room.players.length === 2) room.phase = "setup";
   return p;
@@ -47,9 +84,11 @@ const player = (room: Room, id: string) => {
 
 export function submitBoard(room: Room, id: string, board: unknown) {
   if (room.phase !== "setup") throw new GameError("Not in setup");
-  if (!isPermutation(board)) throw new GameError("Board must use each number 1-25 once");
+  if (!isPermutation(board))
+    throw new GameError("Board must use each number 1-25 once");
   const p = player(room, id);
-  p.board = board; p.ready = false;
+  p.board = board;
+  p.ready = false;
 }
 
 export function setReady(room: Room, id: string) {
@@ -66,38 +105,68 @@ export function setReady(room: Room, id: string) {
 
 export function pick(room: Room, id: string, n: unknown) {
   if (room.phase !== "playing") throw new GameError("Game not in progress");
-  if (room.players.some((p) => !p.connected)) throw new GameError("Waiting for opponent to reconnect");
+  if (room.players.some((p) => !p.connected))
+    throw new GameError("Waiting for opponent to reconnect");
   if (room.turnPlayerId !== id) throw new GameError("Not your turn");
-  if (!Number.isInteger(n) || (n as number) < 1 || (n as number) > 25) throw new GameError("Invalid number");
-  if (room.calledNumbers.includes(n as number)) throw new GameError("Already called");
+  if (!Number.isInteger(n) || (n as number) < 1 || (n as number) > 25)
+    throw new GameError("Invalid number");
+  if (room.calledNumbers.includes(n as number))
+    throw new GameError("Already called");
   room.calledNumbers.push(n as number);
 
   const called = new Set(room.calledNumbers);
-  const done = room.players.filter((p) => completedLines(p.board!, called).length >= 5);
-  if (done.length === 2) { room.phase = "finished"; room.winnerId = "draw"; room.turnPlayerId = null; }
-  else if (done.length === 1) { room.phase = "finished"; room.winnerId = done[0].id; room.turnPlayerId = null; }
-  else room.turnPlayerId = room.players.find((p) => p.id !== id)!.id;
+  const done = room.players.filter(
+    (p) => completedLines(p.board!, called).length >= 5,
+  );
+  if (done.length === 2) {
+    room.phase = "finished";
+    room.winnerId = "draw";
+    room.turnPlayerId = null;
+  } else if (done.length === 1) {
+    room.phase = "finished";
+    room.winnerId = done[0].id;
+    room.turnPlayerId = null;
+  } else room.turnPlayerId = room.players.find((p) => p.id !== id)!.id;
 }
 
 export function rematch(room: Room, id: string) {
   if (room.phase !== "finished") throw new GameError("Game not finished");
   player(room, id).rematch = true;
   if (room.players.length < 2 || !room.players.every((p) => p.rematch)) return;
-  room.phase = "setup"; room.calledNumbers = []; room.turnPlayerId = null; room.winnerId = null;
-  room.players.forEach((p) => { p.board = null; p.ready = false; p.rematch = false; });
+  room.phase = "setup";
+  room.calledNumbers = [];
+  room.turnPlayerId = null;
+  room.winnerId = null;
+  room.players.forEach((p) => {
+    p.board = null;
+    p.ready = false;
+    p.rematch = false;
+  });
 }
 
 /** Per-player view: the opponent's board stays hidden until the game ends. */
 export function viewFor(room: Room, viewerId: string) {
   const called = new Set(room.calledNumbers);
   return {
-    code: room.code, phase: room.phase, calledNumbers: room.calledNumbers,
-    turnPlayerId: room.turnPlayerId, winnerId: room.winnerId, you: viewerId,
+    code: room.code,
+    phase: room.phase,
+    calledNumbers: room.calledNumbers,
+    turnPlayerId: room.turnPlayerId,
+    winnerId: room.winnerId,
+    you: viewerId,
     players: room.players.map((p) => ({
-      id: p.id, name: p.name, ready: p.ready, connected: p.connected, hasBoard: !!p.board, rematch: !!p.rematch,
+      id: p.id,
+      name: p.name,
+      ready: p.ready,
+      connected: p.connected,
+      hasBoard: !!p.board,
+      rematch: !!p.rematch,
       lines: p.board ? completedLines(p.board, called).length : 0,
       board: p.id === viewerId || room.phase === "finished" ? p.board : null,
-      winningLines: room.phase === "finished" && p.board ? completedLines(p.board, called) : undefined,
+      winningLines:
+        room.phase === "finished" && p.board
+          ? completedLines(p.board, called)
+          : undefined,
     })),
   };
 }

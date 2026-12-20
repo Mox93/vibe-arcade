@@ -5,7 +5,15 @@ import { Peg } from "./Peg";
 
 /** One past guess. Tap the row to copy it, a single peg to use just that color. */
 export function GuessRow({
-  index, guess, exact, misplaced, canCopy, drag, animate, onCopy, onPickColor,
+  index,
+  guess,
+  exact,
+  misplaced,
+  canCopy,
+  drag,
+  animate,
+  onCopy,
+  onPickColor,
 }: {
   index: number;
   guess: number[];
@@ -31,7 +39,7 @@ export function GuessRow({
             : undefined
         }
         onClick={canCopy ? onCopy : undefined}
-        className={`flex items-center gap-1.5 rounded-2xl border-4 border-fg/15 bg-card px-2 py-1.5 ${canCopy ? "cursor-pointer hover:bg-candy-bg" : ""}`}
+        className={`border-fg/15 bg-card flex items-center gap-1.5 rounded-2xl border-4 px-2 py-1.5 ${canCopy ? "hover:bg-candy-bg cursor-pointer" : ""}`}
       >
         {canCopy ? (
           <button
@@ -41,12 +49,14 @@ export function GuessRow({
               e.stopPropagation();
               onCopy?.();
             }}
-            className="grid size-6 shrink-0 place-items-center rounded-full bg-fg/10 text-xs font-extrabold"
+            className="bg-fg/10 grid size-6 shrink-0 place-items-center rounded-full text-xs font-extrabold"
           >
             {index}
           </button>
         ) : (
-          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-fg/10 text-xs font-extrabold">{index}</span>
+          <span className="bg-fg/10 grid size-6 shrink-0 place-items-center rounded-full text-xs font-extrabold">
+            {index}
+          </span>
         )}
         <div className="flex flex-1 justify-center gap-1">
           {guess.map((c, j) => (
@@ -65,7 +75,11 @@ export function GuessRow({
             />
           ))}
         </div>
-        <FeedbackPips exact={exact} misplaced={misplaced} total={guess.length} />
+        <FeedbackPips
+          exact={exact}
+          misplaced={misplaced}
+          total={guess.length}
+        />
       </div>
     </motion.li>
   );

@@ -1,7 +1,10 @@
 /** Pure draft-editing logic (no React). A draft is N slots (null = empty) plus the selected slot. */
 export type Draft = { slots: (number | null)[]; sel: number };
 
-export const emptyDraft = (n: number): Draft => ({ slots: Array(n).fill(null), sel: 0 });
+export const emptyDraft = (n: number): Draft => ({
+  slots: Array(n).fill(null),
+  sel: 0,
+});
 export const clear = emptyDraft;
 export const isFull = (d: Draft) => d.slots.every((c) => c != null);
 export const isEmpty = (d: Draft) => d.slots.every((c) => c == null);
@@ -47,7 +50,10 @@ export function clearSlot(d: Draft): Draft {
   return { ...d, slots };
 }
 
-export const randomize = (n: number, rng: () => number = Math.random): Draft => ({
+export const randomize = (
+  n: number,
+  rng: () => number = Math.random,
+): Draft => ({
   slots: Array.from({ length: n }, () => 1 + Math.floor(rng() * (n + 1))),
   sel: 0,
 });

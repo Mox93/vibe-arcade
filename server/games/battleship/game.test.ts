@@ -1,21 +1,42 @@
 import { expect, test } from "bun:test";
 import {
-  FLEET, SIZE, confirmPlacement, fireShot, join, newRoom, placeShip, randomFleet, randomizeFleet,
-  removeShip, requestRematch, shipCells, view, type Room,
+  FLEET,
+  SIZE,
+  confirmPlacement,
+  fireShot,
+  join,
+  newRoom,
+  placeShip,
+  randomFleet,
+  randomizeFleet,
+  removeShip,
+  requestRematch,
+  shipCells,
+  view,
+  type Room,
 } from "./game";
 
 // Fixed layout used by most tests: ship k sits horizontally on row k (carrier 0-4, battleship 10-13,
 // cruiser 20-22, submarine 30-32, destroyer 40-41). Every cell >= 50 is open water.
-const placeAll = (r: Room, idx: number) => FLEET.forEach((f, k) => placeShip(r, idx, f.id, k * 10, "h"));
-const placing = () => { const r = newRoom("T"); const a = join(r, "A"); const b = join(r, "B"); return { r, a, b }; };
+const placeAll = (r: Room, idx: number) =>
+  FLEET.forEach((f, k) => placeShip(r, idx, f.id, k * 10, "h"));
+const placing = () => {
+  const r = newRoom("T");
+  const a = join(r, "A");
+  const b = join(r, "B");
+  return { r, a, b };
+};
 function battle(first: 0 | 1 = 0) {
   const t = placing();
-  placeAll(t.r, 0); placeAll(t.r, 1);
-  confirmPlacement(t.r, 0); confirmPlacement(t.r, 1);
+  placeAll(t.r, 0);
+  placeAll(t.r, 1);
+  confirmPlacement(t.r, 0);
+  confirmPlacement(t.r, 1);
   t.r.turn = first;
   return t;
 }
-const cells = (r: Room, idx: number) => r.players[idx].ships.flatMap((s) => s.cells);
+const cells = (r: Room, idx: number) =>
+  r.players[idx].ships.flatMap((s) => s.cells);
 /** Run `fn`, expect it to throw, and check the room did not change. */
 function rejects(r: Room, fn: () => void, msg?: string) {
   const before = JSON.stringify(r);
@@ -29,14 +50,18 @@ test("valid horizontal and vertical placement", () => {
   const { r } = placing();
   placeShip(r, 0, "carrier", 0, "h");
   placeShip(r, 0, "battleship", 5, "v");
-  expect(r.players[0].ships.find((s) => s.id === "carrier")!.cells).toEqual([0, 1, 2, 3, 4]);
-  expect(r.players[0].ships.find((s) => s.id === "battleship")!.cells).toEqual([5, 15, 25, 35]);
+  expect(r.players[0].ships.find((s) => s.id === "carrier")!.cells).toEqual([
+    0, 1, 2, 3, 4,
+  ]);
+  expect(r.players[0].ships.find((s) => s.id === "battleship")!.cells).toEqual([
+    5, 15, 25, 35,
+  ]);
 });
 
 test("placement outside the board or with bad input is rejected", () => {
   const { r } = placing();
-  rejects(r, () => placeShip(r, 0, "carrier", 6, "h"), "fit");   // runs off the right edge
-  rejects(r, () => placeShip(r, 0, "carrier", 60, "v"), "fit");  // runs off the bottom
+  rejects(r, () => placeShip(r, 0, "carrier", 6, "h"), "fit"); // runs off the right edge
+  rejects(r, () => placeShip(r, 0, "carrier", 60, "v"), "fit"); // runs off the bottom
   rejects(r, () => placeShip(r, 0, "carrier", 100, "h"), "coordinate");
   rejects(r, () => placeShip(r, 0, "carrier", -1, "h"), "coordinate");
   rejects(r, () => placeShip(r, 0, "carrier", 1.5, "h"), "coordinate");
@@ -50,7 +75,7 @@ test("ships cannot overlap but may touch, including diagonally", () => {
   placeShip(r, 0, "carrier", 0, "h");
   rejects(r, () => placeShip(r, 0, "battleship", 2, "v"), "overlap");
   placeShip(r, 0, "battleship", 10, "h"); // touches the carrier along its whole length
-  placeShip(r, 0, "cruiser", 25, "h");    // touches the battleship's end only diagonally
+  placeShip(r, 0, "cruiser", 25, "h"); // touches the battleship's end only diagonally
   expect(r.players[0].ships).toHaveLength(3);
 });
 
@@ -63,7 +88,9 @@ test("placing a ship twice keeps one copy (it moves); a bad move changes nothing
   expect(carriers[0].cells).toEqual([50, 60, 70, 80, 90]);
   placeShip(r, 0, "battleship", 10, "h");
   rejects(r, () => placeShip(r, 0, "carrier", 11, "h"), "overlap"); // would land on the battleship
-  expect(r.players[0].ships.find((s) => s.id === "carrier")!.cells).toEqual([50, 60, 70, 80, 90]);
+  expect(r.players[0].ships.find((s) => s.id === "carrier")!.cells).toEqual([
+    50, 60, 70, 80, 90,
+  ]);
 });
 
 test("removeShip frees the ship and rejects unplaced ones", () => {
@@ -114,11 +141,13 @@ test("randomize replaces a partly placed fleet and can be confirmed", () => {
 
 test("placement is locked after confirmation and outside the placement phase", () => {
   const { r } = placing();
-  randomizeFleet(r, 0); confirmPlacement(r, 0);
+  randomizeFleet(r, 0);
+  confirmPlacement(r, 0);
   rejects(r, () => placeShip(r, 0, "carrier", 0, "h"), "locked");
   rejects(r, () => removeShip(r, 0, "carrier"), "locked");
   rejects(r, () => randomizeFleet(r, 0), "locked");
-  const solo = newRoom("S"); join(solo, "A");
+  const solo = newRoom("S");
+  join(solo, "A");
   rejects(solo, () => placeShip(solo, 0, "carrier", 0, "h"), "placement");
 });
 
@@ -137,8 +166,10 @@ test("hit, miss, and turn alternation", () => {
 test("rejected shots: repeat, out of bounds, out of turn, before battle", () => {
   const { r } = battle(0);
   rejects(r, () => fireShot(r, 1, 0), "Not your turn");
-  for (const bad of [100, -1, 1.5, "5", undefined, null]) rejects(r, () => fireShot(r, 0, bad), "coordinate");
-  fireShot(r, 0, 0); fireShot(r, 1, 99);
+  for (const bad of [100, -1, 1.5, "5", undefined, null])
+    rejects(r, () => fireShot(r, 0, bad), "coordinate");
+  fireShot(r, 0, 0);
+  fireShot(r, 1, 99);
   rejects(r, () => fireShot(r, 0, 0), "Already");
   expect(r.turn).toBe(0);
   const { r: early } = placing();
@@ -154,7 +185,8 @@ test("a double-submitted shot only counts once", () => {
 
 test("sinking a ship is reported, and sunk ships become public", () => {
   const { r } = battle(0);
-  fireShot(r, 0, 40); fireShot(r, 1, 99);
+  fireShot(r, 0, 40);
+  fireShot(r, 1, 99);
   expect(view(r, 0).players[1].ships).toEqual([]); // damaged but afloat: still hidden
   const shot = fireShot(r, 0, 41);
   expect(shot).toEqual({ cell: 41, result: "hit", sunk: "destroyer" });
@@ -181,7 +213,8 @@ test("sinking the whole fleet wins and ends the game", () => {
 
 test("battle starts only after both players confirm", () => {
   const { r } = placing();
-  placeAll(r, 0); placeAll(r, 1);
+  placeAll(r, 0);
+  placeAll(r, 1);
   confirmPlacement(r, 0);
   expect(r.phase).toBe("placement");
   confirmPlacement(r, 1);
@@ -191,10 +224,12 @@ test("battle starts only after both players confirm", () => {
 
 test("players see their own ships but never the opponent's during a match", () => {
   const { r } = placing();
-  placeAll(r, 0); placeAll(r, 1);
+  placeAll(r, 0);
+  placeAll(r, 1);
   expect(view(r, 0).players[0].ships).toHaveLength(5);
   expect(view(r, 0).players[1].ships).toEqual([]);
-  confirmPlacement(r, 0); confirmPlacement(r, 1);
+  confirmPlacement(r, 0);
+  confirmPlacement(r, 1);
   r.turn = 0;
   fireShot(r, 0, 0); // a hit on an unsunk ship reveals only the shot, not the ship
   const v = view(r, 0);
@@ -206,7 +241,10 @@ test("players see their own ships but never the opponent's during a match", () =
 
 test("the full board is revealed only after the game finishes", () => {
   const { r } = battle(0);
-  cells(r, 1).forEach((c, k) => { fireShot(r, 0, c); if (r.phase === "battle") fireShot(r, 1, 50 + k); });
+  cells(r, 1).forEach((c, k) => {
+    fireShot(r, 0, c);
+    if (r.phase === "battle") fireShot(r, 1, 50 + k);
+  });
   expect(view(r, 0).players[1].ships).toHaveLength(5);
   expect(view(r, 1).players[0].ships).toHaveLength(5);
 });
@@ -232,13 +270,20 @@ test("join: capacity and nickname", () => {
 test("rematch needs both players, then returns to a clean placement phase", () => {
   const { r } = battle(0);
   rejects(r, () => requestRematch(r, 0), "not over");
-  cells(r, 1).forEach((c, k) => { fireShot(r, 0, c); if (r.phase === "battle") fireShot(r, 1, 50 + k); });
+  cells(r, 1).forEach((c, k) => {
+    fireShot(r, 0, c);
+    if (r.phase === "battle") fireShot(r, 1, 50 + k);
+  });
   requestRematch(r, 0);
   expect(r.phase).toBe("finished");
   requestRematch(r, 1);
   expect(r.phase).toBe("placement");
   expect(r.winner).toBeUndefined();
-  expect(r.players.every((p) => !p.ready && p.ships.length === 0 && p.shotsFired.length === 0)).toBe(true);
+  expect(
+    r.players.every(
+      (p) => !p.ready && p.ships.length === 0 && p.shotsFired.length === 0,
+    ),
+  ).toBe(true);
 });
 
 test("board constants", () => {

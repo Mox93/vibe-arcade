@@ -1,7 +1,13 @@
 import { motion, useReducedMotion } from "motion/react";
 import { PLAYER_COLORS } from "./players";
 
-export function CoinFlip({ firstName, firstIndex }: { firstName: string; firstIndex: number }) {
+export function CoinFlip({
+  firstName,
+  firstIndex,
+}: {
+  firstName: string;
+  firstIndex: number;
+}) {
   const reduce = useReducedMotion();
   return (
     <div className="flex flex-col items-center gap-2">
@@ -11,12 +17,13 @@ export function CoinFlip({ firstName, firstIndex }: { firstName: string; firstIn
         animate={{ rotateY: 0 }}
         transition={{ duration: 1, ease: "easeOut" }}
         style={{ transformPerspective: 600 }}
-        className="grid size-16 place-items-center rounded-full bg-candy-yellow text-3xl font-extrabold text-candy-ink shadow-[0_4px_0_rgba(43,27,77,.3)]"
+        className="bg-candy-yellow text-candy-ink grid size-16 place-items-center rounded-full text-3xl font-extrabold shadow-[0_4px_0_rgba(43,27,77,.3)]"
       >
         ★
       </motion.div>
       <p className="text-lg font-extrabold">
-        <span style={{ color: PLAYER_COLORS[firstIndex] }}>{firstName}</span> goes first!
+        <span style={{ color: PLAYER_COLORS[firstIndex] }}>{firstName}</span>{" "}
+        goes first!
       </p>
     </div>
   );

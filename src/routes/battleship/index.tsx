@@ -3,4 +3,6 @@ import { GameHome } from "~/components/GameHome";
 import { battleshipClient } from "./-shared/client";
 import { GAMES } from "~/lib/games";
 
-export const Route = createFileRoute("/battleship/")({ component: () => <GameHome game={GAMES[2]} client={battleshipClient} /> });
+export const Route = createFileRoute("/battleship/")({
+  component: () => <GameHome game={GAMES[2]} client={battleshipClient} />,
+});

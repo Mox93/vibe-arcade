@@ -19,7 +19,7 @@ export function JoinByCode({ game }: { game: GameInfo["id"] }) {
         maxLength={4}
         placeholder="Room code"
         aria-label="Room code"
-        className="min-w-0 flex-1 rounded-2xl border-4 border-fg/15 bg-card px-4 py-3 text-xl font-bold uppercase tracking-widest text-fg"
+        className="border-fg/15 bg-card text-fg min-w-0 flex-1 rounded-2xl border-4 px-4 py-3 text-xl font-bold tracking-widest uppercase"
       />
       <button type="submit" className="btn" disabled={code.trim().length < 4}>
         Join

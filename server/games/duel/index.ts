@@ -1,7 +1,16 @@
 import { GameError, type GameServer } from "../../core";
-import { type Room, newRoom, join, submitSecret, submitGuess, requestRematch, view } from "./game";
+import {
+  type Room,
+  newRoom,
+  join,
+  submitSecret,
+  submitGuess,
+  requestRematch,
+  view,
+} from "./game";
 
-const seat = (room: Room, pid: string) => room.players.findIndex((p) => p.id === pid);
+const seat = (room: Room, pid: string) =>
+  room.players.findIndex((p) => p.id === pid);
 
 export const duel: GameServer<Room, ReturnType<typeof view>> = {
   id: "duel",
@@ -15,10 +24,14 @@ export const duel: GameServer<Room, ReturnType<typeof view>> = {
   handle(room, pid, m) {
     const i = seat(room, pid);
     switch (m.type) {
-      case "secret:submit": return void submitSecret(room, i, m.secret);
-      case "guess:submit": return void submitGuess(room, i, m.guess);
-      case "game:rematch": return void requestRematch(room, i, m.slots);
-      default: throw new GameError("Unknown message");
+      case "secret:submit":
+        return void submitSecret(room, i, m.secret);
+      case "guess:submit":
+        return void submitGuess(room, i, m.guess);
+      case "game:rematch":
+        return void requestRematch(room, i, m.slots);
+      default:
+        throw new GameError("Unknown message");
     }
   },
 };

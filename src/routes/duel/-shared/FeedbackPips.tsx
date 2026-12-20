@@ -15,12 +15,26 @@ const GRID = {
 };
 
 /** Pips laid out like a dice face in a fixed square (4 = spaced 2x2, 5 = touching corners + center). Solid = exact, ringed = misplaced (color-blind safe). */
-export function FeedbackPips({ exact, misplaced, total, animate }: { exact: number; misplaced: number; total: number; animate?: boolean }) {
+export function FeedbackPips({
+  exact,
+  misplaced,
+  total,
+  animate,
+}: {
+  exact: number;
+  misplaced: number;
+  total: number;
+  animate?: boolean;
+}) {
   const reduce = useReducedMotion();
   const kinds = pipKinds(exact, misplaced, total);
   const { side, cells } = diceLayout(total);
   return (
-    <span role="img" aria-label={pipLabel(exact, misplaced)} className={`grid size-11 shrink-0 ${GRID[side]}`}>
+    <span
+      role="img"
+      aria-label={pipLabel(exact, misplaced)}
+      className={`grid size-11 shrink-0 ${GRID[side]}`}
+    >
       {Array.from({ length: side * side }, (_, cell) => {
         const i = cells.indexOf(cell);
         if (i < 0) return <span key={cell} />;
@@ -30,7 +44,10 @@ export function FeedbackPips({ exact, misplaced, total, animate }: { exact: numb
             key={cell}
             className={`rounded-full ${KIND[k]}`}
             {...(animate && !reduce && k !== "unused"
-              ? { animate: { scale: popKeyframes }, transition: { delay: i * 0.08, duration: 0.4 } }
+              ? {
+                  animate: { scale: popKeyframes },
+                  transition: { delay: i * 0.08, duration: 0.4 },
+                }
               : {})}
           />
         );

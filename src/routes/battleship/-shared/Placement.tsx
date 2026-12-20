@@ -1,6 +1,13 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
-import { FLEET, SIZE, layout, orientationOf, type Orientation, type ShipId } from "$/games/battleship/game";
+import {
+  FLEET,
+  SIZE,
+  layout,
+  orientationOf,
+  type Orientation,
+  type ShipId,
+} from "$/games/battleship/game";
 import { bob } from "~/lib/motion";
 import { battleshipClient, type BattleshipView } from "./client";
 import { Grid, type CellView } from "./Grid";
@@ -40,8 +47,13 @@ export function Placement({ st }: { st: BattleshipView }) {
   if (me.ready)
     return (
       <>
-        <motion.div {...bob(reduce)} className="rounded-2xl border-4 border-fg/15 bg-card p-4 text-center">
-          <p className="text-lg font-extrabold">Fleet locked in! Waiting for {opp.nickname}…</p>
+        <motion.div
+          {...bob(reduce)}
+          className="border-fg/15 bg-card rounded-2xl border-4 p-4 text-center"
+        >
+          <p className="text-lg font-extrabold">
+            Fleet locked in! Waiting for {opp.nickname}…
+          </p>
         </motion.div>
         <Grid label="Your fleet" cell={(i) => ({ ship: owner.has(i) })} />
         {oppLine}
@@ -52,7 +64,9 @@ export function Placement({ st }: { st: BattleshipView }) {
   const marks = new Map<number, "ok" | "bad">();
   if (hover != null) {
     const ok = layout(mine, sel, hover, orient);
-    (ok ?? clipped(hover, length, orient)).forEach((c) => marks.set(c, ok ? "ok" : "bad"));
+    (ok ?? clipped(hover, length, orient)).forEach((c) =>
+      marks.set(c, ok ? "ok" : "bad"),
+    );
   }
   const cell = (i: number): CellView => ({
     ship: owner.has(i),
@@ -66,18 +80,34 @@ export function Placement({ st }: { st: BattleshipView }) {
     if (other) return setSel(other); // tap another placed ship to pick it up
     if (!layout(mine, sel, i, orient)) return;
     send({ type: "ship:place", ship: sel, cell: i, orientation: orient });
-    if (!cur) setSel(FLEET.find((f) => f.id !== sel && !mine.some((s) => s.id === f.id))?.id ?? sel); // on to the next unplaced ship
+    if (!cur)
+      setSel(
+        FLEET.find((f) => f.id !== sel && !mine.some((s) => s.id === f.id))
+          ?.id ?? sel,
+      ); // on to the next unplaced ship
   };
   const rotate = () => {
     const next: Orientation = orient === "h" ? "v" : "h";
     if (!cur) return setPendingO(next);
-    if (layout(mine, sel, cur.cells[0], next)) send({ type: "ship:place", ship: sel, cell: cur.cells[0], orientation: next });
+    if (layout(mine, sel, cur.cells[0], next))
+      send({
+        type: "ship:place",
+        ship: sel,
+        cell: cur.cells[0],
+        orientation: next,
+      });
   };
 
   return (
     <>
-      <p className="text-center text-lg font-bold">Pick a ship, then tap the board to place it</p>
-      <div role="radiogroup" aria-label="Ships" className="grid grid-cols-5 gap-1.5">
+      <p className="text-center text-lg font-bold">
+        Pick a ship, then tap the board to place it
+      </p>
+      <div
+        role="radiogroup"
+        aria-label="Ships"
+        className="grid grid-cols-5 gap-1.5"
+      >
         {FLEET.map((f) => {
           const on = sel === f.id;
           const placed = mine.some((s) => s.id === f.id);
@@ -88,7 +118,7 @@ export function Placement({ st }: { st: BattleshipView }) {
               role="radio"
               aria-checked={on}
               onClick={() => setSel(f.id)}
-              className={`min-h-11 rounded-2xl border-4 bg-card px-1 py-1 text-center text-[11px] font-extrabold leading-tight text-fg ${on ? "border-candy-pink ring-4 ring-candy-yellow" : "border-fg/15"}`}
+              className={`bg-card text-fg min-h-11 rounded-2xl border-4 px-1 py-1 text-center text-[11px] leading-tight font-extrabold ${on ? "border-candy-pink ring-candy-yellow ring-4" : "border-fg/15"}`}
             >
               <span className="block">{f.name}</span>
               <span className="block opacity-70">
@@ -98,13 +128,19 @@ export function Placement({ st }: { st: BattleshipView }) {
           );
         })}
       </div>
-      <Grid label="Your board" cell={cell} onCell={onCell} onHover={setHover} onLeave={() => setHover(null)} />
+      <Grid
+        label="Your board"
+        cell={cell}
+        onCell={onCell}
+        onHover={setHover}
+        onLeave={() => setHover(null)}
+      />
       <div className="flex gap-2">
-        <button className="btn flex-1 !px-2 bg-neutral-btn" onClick={rotate}>
+        <button className="btn bg-neutral-btn flex-1 !px-2" onClick={rotate}>
           Rotate
         </button>
         <button
-          className="btn flex-1 !px-2 bg-neutral-btn"
+          className="btn bg-neutral-btn flex-1 !px-2"
           disabled={!cur}
           onClick={() => send({ type: "ship:remove", ship: sel })}
         >
@@ -112,10 +148,17 @@ export function Placement({ st }: { st: BattleshipView }) {
         </button>
       </div>
       <div className="flex gap-2">
-        <button className="btn flex-1 !px-2 bg-candy-yellow !text-candy-ink" onClick={() => send({ type: "fleet:randomize" })}>
+        <button
+          className="btn bg-candy-yellow !text-candy-ink flex-1 !px-2"
+          onClick={() => send({ type: "fleet:randomize" })}
+        >
           Randomize
         </button>
-        <button className="btn flex-1 !px-2 bg-candy-pink" disabled={!complete} onClick={() => send({ type: "fleet:confirm" })}>
+        <button
+          className="btn bg-candy-pink flex-1 !px-2"
+          disabled={!complete}
+          onClick={() => send({ type: "fleet:confirm" })}
+        >
           Ready
         </button>
       </div>
