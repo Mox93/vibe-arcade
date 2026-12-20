@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { GameHome } from "~/components/GameHome";
-import { duelClient } from "~/games/duel/client";
-import { SizePicker } from "~/games/duel/SizePicker";
+import { duelClient } from "./-shared/client";
+import { SizePicker } from "./-shared/SizePicker";
 import { GAMES } from "~/lib/games";
 
 export const Route = createFileRoute("/duel/")({ component: Home });

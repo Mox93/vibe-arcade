@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GameJoin } from "~/components/GameJoin";
-import { quoridorClient } from "~/games/quoridor/client";
+import { quoridorClient } from "./-shared/client";
 import { GAMES } from "~/lib/games";
 
 export const Route = createFileRoute("/quoridor/join/$code")({ component: Join });

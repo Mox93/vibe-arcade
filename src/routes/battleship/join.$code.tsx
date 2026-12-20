@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GameJoin } from "~/components/GameJoin";
-import { battleshipClient } from "~/games/battleship/client";
+import { battleshipClient } from "./-shared/client";
 import { GAMES } from "~/lib/games";
 
 export const Route = createFileRoute("/battleship/join/$code")({ component: Join });

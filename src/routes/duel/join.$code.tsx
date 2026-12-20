@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GameJoin } from "~/components/GameJoin";
-import { duelClient } from "~/games/duel/client";
+import { duelClient } from "./-shared/client";
 import { GAMES } from "~/lib/games";
 
 export const Route = createFileRoute("/duel/join/$code")({ component: Join });

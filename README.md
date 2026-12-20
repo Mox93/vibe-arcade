@@ -17,11 +17,11 @@ bun test             # game logic tests
 - `src/lib/socket.ts` – generic client: `createGameClient("<game>")`
 - `src/lib/games.ts` – catalog that drives the listing page
 - `src/components/` – shared UI (NameForm, GameHome, GameJoin, InviteLobby, …)
-- `src/games/<game>/` – game-specific UI
+- `src/routes/<game>/-shared/` – game-specific UI, client and hooks (the `-` prefix keeps TanStack Router from treating them as routes)
 - `src/routes/` – `/`, `/bingo/*`, `/duel/*`, `/battleship/*`, `/quoridor/*`
 
 ## Adding a game
 
 1. `server/games/<id>/` implementing `GameServer`, register it in `server/games/index.ts`
-2. `src/games/<id>/` UI + client, routes in `src/routes/<id>/`
+2. `src/routes/<id>/` routes, with the UI + client in `src/routes/<id>/-shared/`
 3. Add an entry to `src/lib/games.ts`
