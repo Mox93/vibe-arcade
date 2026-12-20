@@ -42,5 +42,7 @@ function GameCard({ game }: { game: GameInfo }) {
     ? <Link to="/bingo" className={cls} style={style}>{body}</Link>
     : game.id === "duel"
       ? <Link to="/duel" className={cls} style={style}>{body}</Link>
-      : <Link to="/battleship" className={cls} style={style}>{body}</Link>;
+      : game.id === "battleship"
+        ? <Link to="/battleship" className={cls} style={style}>{body}</Link>
+        : <Link to="/quoridor" className={cls} style={style}>{body}</Link>;
 }
