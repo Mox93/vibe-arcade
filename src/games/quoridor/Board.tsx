@@ -50,7 +50,7 @@ export function Board({
           const owner = players.findIndex((p) => p.position.x === x && p.position.y === y);
           const goalOf = [0, 1].find((i) => goalRow(i) === y);
           const can = canMove.has(`${x},${y}`);
-          const cls = "relative grid place-items-center rounded-md border-2 border-fg/15 bg-card";
+          const cls = "relative grid place-items-center rounded-md border-2 border-fg/50 bg-card";
           const style = {
             gridColumn: 2 * dx + 1,
             gridRow: 2 * dy + 1,
@@ -122,7 +122,7 @@ export function Board({
                 onClick={() => onAnchor(a(dx), a(dy))}
                 className="absolute left-1/2 top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full"
               >
-                <span aria-hidden className="size-2 rounded-full bg-fg/40" />
+                <span aria-hidden className="size-2 rounded-full bg-fg/60" />
               </button>
             </div>
           )),
