@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { completedLines } from "$/games/bingo/game";
 import confetti from "canvas-confetti";
 import { Connecting } from "~/components/Connecting";
+import { BackLink } from "~/components/BackLink";
 import { ErrorNote } from "~/components/ErrorNote";
 import { InviteLobby } from "~/components/InviteLobby";
 import { useStartSound } from "~/lib/sounds";
@@ -27,7 +28,13 @@ export function BingoRoom({ code }: { code: string }) {
   const { state, error } = useRoomSession(bingoClient, "bingo", code);
   useStartSound(bingoSounds, state?.phase === "playing");
 
-  if (!state) return <Connecting error={error} />;
+  if (!state)
+    return (
+      <div className="space-y-4 pt-4">
+        <BackLink />
+        <Connecting error={error} />
+      </div>
+    );
   const me = state.players.find((p) => p.id === state.you)!;
   const opp = state.players.find((p) => p.id !== state.you);
   const myColor = COLORS[state.players.indexOf(me)];
@@ -36,6 +43,7 @@ export function BingoRoom({ code }: { code: string }) {
 
   return (
     <div className="space-y-4 pt-4">
+      <BackLink />
       <ErrorNote>{error}</ErrorNote>
       {state.phase === "lobby" && (
         <InviteLobby game="bingo" code={state.code} />

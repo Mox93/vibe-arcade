@@ -1,4 +1,5 @@
 import { Connecting } from "~/components/Connecting";
+import { BackLink } from "~/components/BackLink";
 import { ErrorNote } from "~/components/ErrorNote";
 import { InviteLobby } from "~/components/InviteLobby";
 import { useStartSound } from "~/lib/sounds";
@@ -17,9 +18,16 @@ export function BattleshipRoom({ code }: { code: string }) {
   );
   useStartSound(battleshipSounds, st?.phase === "battle");
 
-  if (!st) return <Connecting error={error} />;
+  if (!st)
+    return (
+      <div className="space-y-4 pt-4">
+        <BackLink />
+        <Connecting error={error} />
+      </div>
+    );
   return (
     <div className="space-y-4 pt-4">
+      <BackLink />
       <ErrorNote>{error}</ErrorNote>
       {st.phase === "lobby" && <InviteLobby game="battleship" code={st.code} />}
       {st.phase === "placement" && <Placement st={st} />}
