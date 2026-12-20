@@ -4,19 +4,18 @@ import { tap } from "~/lib/motion";
 
 /** Candy flavors. Colors live in styles.css as --color-peg-N. */
 export const PEGS = [
-  { flavor: "Cherry", label: "Red", glyph: "text-white" },
-  { flavor: "Orange", label: "Orange", glyph: "text-candy-ink" },
-  { flavor: "Lemon", label: "Yellow", glyph: "text-candy-ink" },
-  { flavor: "Lime", label: "Green", glyph: "text-candy-ink" },
-  { flavor: "Blueberry", label: "Blue", glyph: "text-white" },
-  { flavor: "Grape", label: "Purple", glyph: "text-white" },
+  { label: "Red", glyph: "text-white" },
+  { label: "Orange", glyph: "text-candy-ink" },
+  { label: "Yellow", glyph: "text-candy-ink" },
+  { label: "Green", glyph: "text-candy-ink" },
+  { label: "Blue", glyph: "text-white" },
+  { label: "Purple", glyph: "text-white" },
 ] as const;
 
-type Size = "lg" | "sm" | "xs";
+type Size = "lg" | "sm";
 const SIZE: Record<Size, { box: string; text: string }> = {
   lg: { box: "aspect-square w-full max-w-16 mx-auto", text: "text-2xl" },
   sm: { box: "size-9", text: "text-lg" },
-  xs: { box: "size-7", text: "text-sm" },
 };
 
 interface PegProps {
@@ -28,16 +27,22 @@ interface PegProps {
   /** Entrance animation for the colored face (replayed whenever the color changes). */
   entrance?: MotionProps | false;
   tabIndex?: number;
-  className?: string;
 }
 
 /** A "candy ball": button when interactive, labelled image when decorative. */
-export function Peg({ n, size = "lg", selected, onClick, entrance = false, tabIndex, className = "" }: PegProps) {
+export function Peg({
+  n,
+  size = "lg",
+  selected,
+  onClick,
+  entrance = false,
+  tabIndex,
+}: PegProps) {
   const reduce = useReducedMotion();
   const def = n ? PEGS[n - 1] : null;
   const s = SIZE[size];
   const label = def ? `${def.label}, number ${n}` : "Empty slot";
-  const cls = `relative block shrink-0 rounded-full ${s.box} ${selected ? "ring-4 ring-candy-yellow" : ""} ${def ? "" : "border-4 border-fg/15 bg-card"} ${className}`;
+  const cls = `relative block shrink-0 rounded-full ${s.box} ${selected ? "ring-4 ring-candy-yellow" : ""} ${def ? "" : "border-4 border-fg/15 bg-card"}`;
   const face = def && (
     <motion.span
       key={n}

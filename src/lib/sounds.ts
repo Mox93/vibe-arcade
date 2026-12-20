@@ -42,7 +42,6 @@ export const STANDARD_SOUNDS = {
   win: "/sounds/win.wav",
   lose: "/sounds/lose.wav",
 } as const;
-export type StandardSound = keyof typeof STANDARD_SOUNDS;
 
 /** Preloads on mount and plays "start" when `playing` turns true (not on every state refresh). */
 export function useStartSound(

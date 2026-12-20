@@ -4,7 +4,13 @@ const OPTIONS = [
 ];
 
 /** Two big toggle tiles: 4 slots · 5 colors, or 5 slots · 6 colors. */
-export function SizePicker({ value, onChange, disabled }: { value: 4 | 5; onChange: (v: 4 | 5) => void; disabled?: boolean }) {
+export function SizePicker({
+  value,
+  onChange,
+}: {
+  value: 4 | 5;
+  onChange: (v: 4 | 5) => void;
+}) {
   return (
     <div role="radiogroup" aria-label="Board size" className="flex gap-2">
       {OPTIONS.map((o) => {
@@ -15,7 +21,6 @@ export function SizePicker({ value, onChange, disabled }: { value: 4 | 5; onChan
             type="button"
             role="radio"
             aria-checked={on}
-            disabled={disabled}
             onClick={() => onChange(o.slots)}
             className={`min-h-11 flex-1 rounded-2xl border-4 bg-card p-3 text-center font-extrabold text-fg disabled:opacity-50 ${on ? "border-candy-pink ring-4 ring-candy-yellow" : "border-fg/15"}`}
           >
